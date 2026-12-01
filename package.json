@@ -1,0 +1,21 @@
+{
+  "name": "boussole-3e",
+  "private": true,
+  "description": "Questionnaire d'orientation pour les élèves de 3e : 40 questions, 10 métiers expliqués.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "lint-staged": {
+    "*.{ts,html,scss,json,md,yml,yaml}": "prettier --write"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1"
+  }
+}

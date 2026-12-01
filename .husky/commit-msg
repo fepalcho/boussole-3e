@@ -1,0 +1,8 @@
+# Format attendu : « BOUS-12 description » ou « feat(scope): description »
+pattern='^(BOUS-[0-9]+ .+|(feat|fix|chore|ci|docs|test|refactor)(\(.+\))?: .+|Merge .+)'
+if ! head -n 1 "$1" | grep -Eq "$pattern"; then
+  echo "Message de commit refusé. Exemples valides :"
+  echo "  BOUS-12 ajoute le bloc C du questionnaire"
+  echo "  feat(orientation): classe les métiers"
+  exit 1
+fi

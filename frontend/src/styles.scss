@@ -1,1 +1,341 @@
-/* You can add global styles to this file, and also import other style files */
+// Boussole 3e — styles globaux. Contrastes vérifiés AA (texte ≥ 4,5:1) pour l'audit axe.
+:root {
+  --encre: #1d2433;
+  --encre-douce: #4a5262;
+  --fond: #faf7f2;
+  --carte: #ffffff;
+  --trait: #e2dccf;
+  --accent: #0f5f63;
+  --accent-clair: #e3f1f0;
+  --alerte: #9b2c1f;
+  --alerte-fond: #fdeeea;
+  --rayon: 14px;
+  --ombre: 0 1px 2px rgb(29 36 51 / 6%), 0 6px 20px rgb(29 36 51 / 5%);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 106.25%; // 17 px : confortable pour des collégiens
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.55;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  margin: 0.5rem 0 0.75rem;
+  letter-spacing: -0.01em;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.evitement {
+  position: absolute;
+  left: -999px;
+
+  &:focus {
+    left: 1rem;
+    top: 1rem;
+    background: var(--carte);
+    padding: 0.5rem 1rem;
+    z-index: 10;
+  }
+}
+
+.entete {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 0;
+}
+
+.marque {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.aiguille {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  border: 2px solid var(--encre);
+  background: conic-gradient(
+    from 45deg,
+    var(--accent) 0 25%,
+    transparent 0 50%,
+    var(--accent) 0 75%,
+    transparent 0
+  );
+}
+
+.pied {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 2rem;
+  color: var(--encre-douce);
+  font-size: 0.85rem;
+}
+
+.chapo {
+  font-size: 1.15rem;
+  color: var(--encre-douce);
+}
+
+.bouton,
+.secondaire {
+  display: inline-block;
+  font: inherit;
+  font-weight: 650;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.bouton {
+  background: var(--accent);
+  color: #fff;
+  border: 2px solid var(--accent);
+
+  &:hover {
+    background: #0b4a4d;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+.secondaire {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}
+
+.avertissement {
+  margin-top: 2.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--accent-clair);
+  border-radius: var(--rayon);
+
+  h2 {
+    font-size: 1.1rem;
+    margin-top: 0;
+  }
+}
+
+// Questionnaire
+.progression {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--encre-douce);
+  font-size: 0.9rem;
+  margin: 0;
+
+  progress {
+    flex: 1;
+    accent-color: var(--accent);
+    height: 0.5rem;
+  }
+}
+
+.intro {
+  color: var(--encre-douce);
+  margin-top: 0;
+}
+
+.question {
+  margin: 0 0 1rem;
+  padding: 1rem 1.25rem 1.1rem;
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+
+  legend {
+    float: left; // place la légende dans la carte
+    width: 100%;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+
+  &.manquante {
+    border: 2px solid var(--alerte);
+  }
+}
+
+.options {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  &.liste {
+    flex-direction: column;
+  }
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.6rem;
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  cursor: pointer;
+
+  input {
+    accent-color: var(--accent);
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+  }
+
+  &:has(input:checked) {
+    background: var(--accent-clair);
+    border-color: var(--accent);
+  }
+}
+
+.alerte {
+  padding: 0.8rem 1rem;
+  background: var(--alerte-fond);
+  color: var(--alerte);
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+
+  .bouton {
+    margin-left: auto;
+  }
+}
+
+// Résultats
+.metiers {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.metier article {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 1.25rem 1.5rem;
+
+  header {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+    margin: 0;
+  }
+
+  h3 {
+    font-size: 1rem;
+    margin: 1rem 0 0.25rem;
+    color: var(--accent);
+  }
+
+  p {
+    margin: 0.4rem 0;
+  }
+}
+
+.rang {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.jauge {
+  color: var(--encre-douce);
+  font-size: 0.9rem;
+}
+
+.quotidien {
+  font-style: italic;
+}
+
+.a-savoir {
+  margin-top: 0.75rem;
+  padding: 0.6rem 1rem;
+  border-left: 4px solid #b26b00;
+  background: #fff6e6;
+  border-radius: 6px;
+
+  h4 {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  ul {
+    margin: 0.3rem 0 0;
+    padding-left: 1.1rem;
+  }
+}

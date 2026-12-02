@@ -1,0 +1,60 @@
+@if (resultat(); as r) {
+  <section class="resultats">
+    <h1>Tes 10 pistes de métiers</h1>
+    <p class="chapo">
+      Ton profil d’intérêts : <strong>{{ profil(r.profil.code) }}</strong>. Voici des métiers à
+      explorer, du plus proche au moins proche de tes réponses.
+    </p>
+
+    <ol class="metiers" aria-label="Métiers proposés">
+      @for (reco of r.recommandations; track reco.metier.id) {
+        <li class="metier" [class]="'jauge-' + reco.jauge">
+          <article>
+            <header>
+              <span class="rang" aria-hidden="true">{{ reco.rang }}</span>
+              <div>
+                <h2>{{ reco.metier.intitule }}</h2>
+                <p class="jauge">{{ jauge(reco.jauge) }} · code {{ reco.metier.code.join('-') }}</p>
+              </div>
+            </header>
+            <p class="quotidien">{{ reco.metier.quotidien }}</p>
+            <h3>Pourquoi ce métier pour toi ?</h3>
+            <p>{{ reco.explication.interets }}</p>
+            @if (reco.explication.matieres) {
+              <p>{{ reco.explication.matieres }}</p>
+            }
+            @if (reco.explication.cadre) {
+              <p>{{ reco.explication.cadre }}</p>
+            }
+            <p>{{ reco.explication.acces }}</p>
+            @if (reco.explication.aSavoir.length) {
+              <div class="a-savoir">
+                <h4>À savoir</h4>
+                <ul>
+                  @for (t of reco.explication.aSavoir; track t) {
+                    <li>{{ t }}</li>
+                  }
+                </ul>
+              </div>
+            }
+          </article>
+        </li>
+      }
+    </ol>
+
+    <aside class="avertissement">
+      <p>
+        Ces pistes reflètent tes goûts d’aujourd’hui. Pour aller plus loin, explore les fiches
+        métiers de l’<a href="https://www.onisep.fr" rel="noopener">ONISEP</a> et parles-en avec ton
+        professeur principal ou le ou la psy-EN de ton collège.
+      </p>
+      <a class="secondaire" routerLink="/questionnaire">Refaire le questionnaire</a>
+    </aside>
+  </section>
+} @else {
+  <section class="resultats">
+    <h1>Pas encore de résultats</h1>
+    <p>Réponds d’abord au questionnaire pour découvrir tes pistes de métiers.</p>
+    <a class="bouton" routerLink="/questionnaire">Commencer le questionnaire</a>
+  </section>
+}

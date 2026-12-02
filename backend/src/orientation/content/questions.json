@@ -1,0 +1,348 @@
+{
+  "echelle": [
+    {
+      "valeur": 1,
+      "libelle": "Pas du tout"
+    },
+    {
+      "valeur": 2,
+      "libelle": "Un peu"
+    },
+    {
+      "valeur": 3,
+      "libelle": "Beaucoup"
+    },
+    {
+      "valeur": 4,
+      "libelle": "Énormément"
+    }
+  ],
+  "activites": [
+    {
+      "id": "A1",
+      "texte": "Réparer un vélo, une trottinette ou un appareil en panne",
+      "type": "R"
+    },
+    {
+      "id": "A2",
+      "texte": "Construire quelque chose avec des outils (meuble, cabane, maquette)",
+      "type": "R"
+    },
+    {
+      "id": "A3",
+      "texte": "Travailler dehors : jardiner, soigner des animaux, être dans la nature",
+      "type": "R"
+    },
+    {
+      "id": "A4",
+      "texte": "Conduire ou piloter une machine, un engin, un drone",
+      "type": "R"
+    },
+    {
+      "id": "A5",
+      "texte": "Faire une expérience pour comprendre comment ça marche",
+      "type": "I"
+    },
+    {
+      "id": "A6",
+      "texte": "Résoudre une énigme ou un problème de logique difficile",
+      "type": "I"
+    },
+    {
+      "id": "A7",
+      "texte": "Regarder des documentaires sur l'espace, le corps humain, les animaux",
+      "type": "I"
+    },
+    {
+      "id": "A8",
+      "texte": "Chercher pourquoi un phénomène se produit (une maladie, la météo, un bug)",
+      "type": "I"
+    },
+    {
+      "id": "A9",
+      "texte": "Dessiner, peindre, faire des montages photo ou vidéo",
+      "type": "A"
+    },
+    {
+      "id": "A10",
+      "texte": "Écrire des histoires, des poèmes ou des paroles de chansons",
+      "type": "A"
+    },
+    {
+      "id": "A11",
+      "texte": "Jouer de la musique, chanter, faire du théâtre ou de la danse",
+      "type": "A"
+    },
+    {
+      "id": "A12",
+      "texte": "Imaginer la déco d'une pièce, un vêtement ou un logo",
+      "type": "A"
+    },
+    {
+      "id": "A13",
+      "texte": "Expliquer une leçon à un camarade qui n'a pas compris",
+      "type": "S"
+    },
+    {
+      "id": "A14",
+      "texte": "T'occuper d'enfants plus jeunes ou de personnes âgées",
+      "type": "S"
+    },
+    {
+      "id": "A15",
+      "texte": "Écouter un ami qui a un souci et l'aider à trouver une solution",
+      "type": "S"
+    },
+    {
+      "id": "A16",
+      "texte": "Participer à une action solidaire (collecte, bénévolat, aide aux devoirs)",
+      "type": "S"
+    },
+    {
+      "id": "A17",
+      "texte": "Organiser une sortie, une fête ou un tournoi",
+      "type": "E"
+    },
+    {
+      "id": "A18",
+      "texte": "Convaincre les autres de ton avis lors d'un débat",
+      "type": "E"
+    },
+    {
+      "id": "A19",
+      "texte": "Vendre quelque chose (vide-grenier, gâteaux, objets fabriqués)",
+      "type": "E"
+    },
+    {
+      "id": "A20",
+      "texte": "Être délégué de classe ou capitaine d'une équipe",
+      "type": "E"
+    },
+    {
+      "id": "A21",
+      "texte": "Ranger et classer des documents, des fichiers, une collection",
+      "type": "C"
+    },
+    {
+      "id": "A22",
+      "texte": "Tenir un budget, compter, vérifier que les comptes sont justes",
+      "type": "C"
+    },
+    {
+      "id": "A23",
+      "texte": "Suivre une méthode précise, étape par étape, sans rien oublier",
+      "type": "C"
+    },
+    {
+      "id": "A24",
+      "texte": "Remplir un tableau ou un planning bien organisé",
+      "type": "C"
+    }
+  ],
+  "matieres": [
+    {
+      "id": "B1",
+      "matiere": "maths",
+      "libelle": "Mathématiques"
+    },
+    {
+      "id": "B2",
+      "matiere": "sciences",
+      "libelle": "Sciences : physique-chimie et SVT"
+    },
+    {
+      "id": "B3",
+      "matiere": "techno",
+      "libelle": "Technologie"
+    },
+    {
+      "id": "B4",
+      "matiere": "francais",
+      "libelle": "Français"
+    },
+    {
+      "id": "B5",
+      "matiere": "langues",
+      "libelle": "Langues vivantes"
+    },
+    {
+      "id": "B6",
+      "matiere": "histoire_geo",
+      "libelle": "Histoire-géographie et EMC"
+    },
+    {
+      "id": "B7",
+      "matiere": "arts",
+      "libelle": "Arts plastiques et éducation musicale"
+    },
+    {
+      "id": "B8",
+      "matiere": "eps",
+      "libelle": "EPS (sport)"
+    }
+  ],
+  "cadre": [
+    {
+      "id": "C1",
+      "champ": "lieu",
+      "texte": "Où aimerais-tu travailler ?",
+      "options": [
+        {
+          "valeur": "interieur",
+          "libelle": "Plutôt à l'intérieur"
+        },
+        {
+          "valeur": "exterieur",
+          "libelle": "Plutôt dehors"
+        },
+        {
+          "valeur": "les_deux",
+          "libelle": "Un peu des deux"
+        },
+        {
+          "valeur": "peu_importe",
+          "libelle": "Peu importe"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "champ": "equipe",
+      "texte": "Tu préfères travailler…",
+      "options": [
+        {
+          "valeur": "seul",
+          "libelle": "Plutôt seul"
+        },
+        {
+          "valeur": "equipe",
+          "libelle": "Plutôt en équipe"
+        },
+        {
+          "valeur": "peu_importe",
+          "libelle": "Peu importe"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "champ": "physique",
+      "texte": "Un métier où l'on bouge et où l'on porte des choses, ça te plaît ?",
+      "options": [
+        {
+          "valeur": "oui",
+          "libelle": "Oui"
+        },
+        {
+          "valeur": "un_peu",
+          "libelle": "Un peu"
+        },
+        {
+          "valeur": "non",
+          "libelle": "Non, je préfère rester assis"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "champ": "public",
+      "texte": "Être en contact toute la journée avec des clients, des patients ou du public ?",
+      "options": [
+        {
+          "valeur": "oui",
+          "libelle": "Oui, j'aime ça"
+        },
+        {
+          "valeur": "un_peu",
+          "libelle": "Un peu"
+        },
+        {
+          "valeur": "non",
+          "libelle": "Plutôt non"
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "champ": "valeur",
+      "texte": "Dans un futur métier, ce qui compte le plus pour toi (un seul choix)",
+      "options": [
+        {
+          "valeur": "aider",
+          "libelle": "Aider les autres"
+        },
+        {
+          "valeur": "creer",
+          "libelle": "Créer"
+        },
+        {
+          "valeur": "apprendre",
+          "libelle": "Apprendre et découvrir"
+        },
+        {
+          "valeur": "gagner",
+          "libelle": "Bien gagner ma vie"
+        },
+        {
+          "valeur": "securite",
+          "libelle": "Avoir un emploi sûr"
+        },
+        {
+          "valeur": "autonomie",
+          "libelle": "Être libre et autonome"
+        }
+      ]
+    }
+  ],
+  "etudes": [
+    {
+      "id": "D1",
+      "champ": "duree",
+      "texte": "Combien de temps d'études envisages-tu après la 3e ?",
+      "options": [
+        {
+          "valeur": "court",
+          "libelle": "Court : CAP ou bac pro (2 à 3 ans)"
+        },
+        {
+          "valeur": "moyen",
+          "libelle": "Moyen : jusqu'à bac+2 ou bac+3"
+        },
+        {
+          "valeur": "long",
+          "libelle": "Long : bac+5 ou plus"
+        },
+        {
+          "valeur": "ne_sait_pas",
+          "libelle": "Je ne sais pas encore"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "champ": "apprentissage",
+      "texte": "Pour apprendre, tu préfères…",
+      "options": [
+        {
+          "valeur": "pratique",
+          "libelle": "La pratique (atelier, stage, alternance)"
+        },
+        {
+          "valeur": "theorie",
+          "libelle": "Les cours et la théorie"
+        },
+        {
+          "valeur": "les_deux",
+          "libelle": "Les deux"
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "champ": "exclus",
+      "texte": "Y a-t-il des domaines qui ne t'intéressent pas du tout ? (facultatif)",
+      "multiple": true,
+      "options": "familles"
+    }
+  ]
+}

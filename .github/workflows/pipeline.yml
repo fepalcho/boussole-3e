@@ -1,0 +1,121 @@
+name: pipeline
+
+on:
+  push:
+    branches: [dev, master]
+  pull_request:
+    branches: [dev, master]
+
+# Un seul run par branche : un nouveau push annule le run précédent.
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: true
+
+# Droits minimaux par défaut ; un job qui a besoin de plus le déclare lui-même.
+permissions:
+  contents: read
+
+env:
+  HUSKY: 0
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            frontend/package-lock.json
+            backend/package-lock.json
+
+      - name: Installation
+        run: |
+          npm ci --ignore-scripts
+          npm ci --prefix frontend
+          npm ci --prefix backend
+
+      - name: Formatage (Prettier)
+        run: npm run format:check
+
+      - name: Lint du front
+        run: npm run lint --prefix frontend
+
+      - name: Lint de l'API
+        run: npm run lint --prefix backend
+
+      - name: Tests unitaires du front (avec seuils de couverture)
+        run: npm run test:ci --prefix frontend
+
+      - name: Tests unitaires de l'API (avec seuils de couverture)
+        run: npm run test:cov --prefix backend
+
+      - name: Tests d'intégration de l'API (supertest)
+        run: npm run test:e2e --prefix backend
+
+      - name: Compilation du front
+        run: npm run build --prefix frontend
+
+      - name: Compilation de l'API
+        run: npm run build --prefix backend
+
+  e2e:
+    name: e2e
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # La base MongoDB jetable (service) et l'émulateur Firebase Auth arriveront avec les comptes élèves.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            backend/package-lock.json
+            e2e/package-lock.json
+
+      - name: Cache du binaire Cypress
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/Cypress
+          key: cypress-${{ runner.os }}-${{ hashFiles('e2e/package-lock.json') }}
+
+      - name: Installation
+        run: |
+          npm ci --prefix frontend
+          npm ci --prefix backend
+          npm ci --prefix e2e
+          npx --prefix e2e cypress install
+
+      - name: Vérification des types des étapes Cucumber
+        run: npm run typecheck --prefix e2e
+
+      - name: Démarrage de l'API et du front
+        run: |
+          npm run build --prefix backend
+          mkdir -p e2e/logs
+          (cd backend && node dist/main.js > ../e2e/logs/api.log 2>&1 &)
+          (cd frontend && npx ng serve --port 4200 > ../e2e/logs/front.log 2>&1 &)
+          npx --yes wait-on@8 --timeout 180000 http://localhost:3000/api/health http://localhost:4200
+
+      - name: Tests e2e (Cypress + Cucumber)
+        run: npm run cy:run --prefix e2e
+
+      - name: Journaux et captures en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-echec
+          path: |
+            e2e/logs
+            e2e/cypress/screenshots
+          retention-days: 7

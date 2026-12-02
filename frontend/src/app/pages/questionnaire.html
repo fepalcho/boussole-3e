@@ -1,0 +1,60 @@
+@if (erreurChargement()) {
+  <p role="alert" class="alerte">Le questionnaire n’a pas pu être chargé. Recharge la page.</p>
+} @else if (etape(); as e) {
+  <form class="questionnaire" (submit)="$event.preventDefault(); suivante()" novalidate>
+    <p class="progression">
+      Étape {{ index() + 1 }} sur {{ etapes().length }}
+      <progress [value]="index() + 1" [max]="etapes().length" aria-hidden="true"></progress>
+    </p>
+    <h1 #titre tabindex="-1">{{ e.titre }}</h1>
+    <p class="intro">{{ e.intro }}</p>
+
+    @for (q of e.questions; track q.id) {
+      <fieldset class="question" [class.manquante]="manquantes().has(q.id)">
+        <legend>{{ q.texte }}</legend>
+        <div class="options" [class.liste]="q.multiple || q.options.length > 4">
+          @for (o of q.options; track o.valeur) {
+            @if (q.multiple) {
+              <label class="option">
+                <input
+                  type="checkbox"
+                  [name]="q.id"
+                  [value]="o.valeur"
+                  [checked]="exclus().includes($any(o.valeur))"
+                  (change)="basculer($any(o.valeur), $any($event.target).checked)"
+                />
+                <span>{{ o.libelle }}</span>
+              </label>
+            } @else {
+              <label class="option">
+                <input
+                  type="radio"
+                  [name]="q.id"
+                  [value]="o.valeur"
+                  [checked]="estChoisi(q, o.valeur)"
+                  (change)="choisir(q, o.valeur)"
+                />
+                <span>{{ o.libelle }}</span>
+              </label>
+            }
+          }
+        </div>
+      </fieldset>
+    }
+
+    @if (alerte()) {
+      <p role="alert" class="alerte">{{ alerte() }}</p>
+    }
+
+    <div class="actions">
+      @if (index() > 0) {
+        <button type="button" class="secondaire" (click)="precedente()">Étape précédente</button>
+      }
+      <button type="submit" class="bouton" [disabled]="envoi()">
+        {{ derniere() ? 'Voir mes métiers' : 'Étape suivante' }}
+      </button>
+    </div>
+  </form>
+} @else {
+  <p class="chargement">Chargement du questionnaire…</p>
+}

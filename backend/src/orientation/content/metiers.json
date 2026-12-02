@@ -1,0 +1,2066 @@
+{
+  "familles": [
+    {
+      "id": "sante",
+      "numero": 1,
+      "libelle": "Santé"
+    },
+    {
+      "id": "social",
+      "numero": 2,
+      "libelle": "Social, éducation et sport"
+    },
+    {
+      "id": "btp",
+      "numero": 3,
+      "libelle": "Bâtiment et travaux publics"
+    },
+    {
+      "id": "industrie",
+      "numero": 4,
+      "libelle": "Industrie, mécanique et énergie"
+    },
+    {
+      "id": "numerique",
+      "numero": 5,
+      "libelle": "Numérique et électronique"
+    },
+    {
+      "id": "nature",
+      "numero": 6,
+      "libelle": "Agriculture, nature et animaux"
+    },
+    {
+      "id": "commerce",
+      "numero": 7,
+      "libelle": "Commerce, gestion et services"
+    },
+    {
+      "id": "arts",
+      "numero": 8,
+      "libelle": "Arts, design et médias"
+    },
+    {
+      "id": "hotellerie",
+      "numero": 9,
+      "libelle": "Hôtellerie, restauration et alimentation"
+    },
+    {
+      "id": "transport",
+      "numero": 10,
+      "libelle": "Transport, logistique et tourisme"
+    },
+    {
+      "id": "securite",
+      "numero": 11,
+      "libelle": "Sécurité, droit et administration"
+    },
+    {
+      "id": "sciences",
+      "numero": 12,
+      "libelle": "Sciences et recherche"
+    }
+  ],
+  "metiers": [
+    {
+      "id": "infirmier-infirmiere",
+      "intitule": "Infirmier / infirmière",
+      "famille": "sante",
+      "code": ["S", "I", "C"],
+      "quotidien": "Soigne, pose les traitements, surveille les patients",
+      "matieres": ["sciences", "francais"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+3 (IFSI)",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "aide-soignant",
+      "intitule": "Aide-soignant(e)",
+      "famille": "sante",
+      "code": ["S", "R", "C"],
+      "quotidien": "Aide les patients à se laver, manger, se déplacer",
+      "matieres": ["sciences", "eps"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "court",
+        "formation": "DEAS (1 an) souvent après bac pro ASSP",
+        "voie3e": "2de pro"
+      }
+    },
+    {
+      "id": "auxiliaire-de-puericulture",
+      "intitule": "Auxiliaire de puériculture",
+      "famille": "sante",
+      "code": ["S", "A", "C"],
+      "quotidien": "Prend soin des bébés et des jeunes enfants",
+      "matieres": ["sciences", "arts"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "court",
+        "formation": "DEAP (1 an) souvent après bac pro ASSP",
+        "voie3e": "2de pro"
+      }
+    },
+    {
+      "id": "medecin",
+      "intitule": "Médecin",
+      "famille": "sante",
+      "code": ["I", "S", "R"],
+      "quotidien": "Examine, trouve la maladie, soigne",
+      "matieres": ["sciences", "maths", "francais"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+9 à +11",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "sage-femme",
+      "intitule": "Sage-femme",
+      "famille": "sante",
+      "code": ["S", "I", "R"],
+      "quotidien": "Suit la grossesse, accompagne l'accouchement",
+      "matieres": ["sciences", "francais"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5 à +6",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "masseur-kinesitherapeute",
+      "intitule": "Masseur-kinésithérapeute",
+      "famille": "sante",
+      "code": ["S", "R", "I"],
+      "quotidien": "Rééduque le corps par des exercices et des massages",
+      "matieres": ["sciences", "eps"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "seul",
+        "physique": "fort",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "pharmacien",
+      "intitule": "Pharmacien(ne)",
+      "famille": "sante",
+      "code": ["I", "C", "S"],
+      "quotidien": "Contrôle et délivre les médicaments, conseille",
+      "matieres": ["sciences", "maths"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "fort"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+6",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "preparateur-en-pharmacie",
+      "intitule": "Préparateur(trice) en pharmacie",
+      "famille": "sante",
+      "code": ["C", "S", "I"],
+      "quotidien": "Prépare les commandes et délivre au comptoir",
+      "matieres": ["sciences", "maths"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 (DEUST)",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "opticien-lunetier",
+      "intitule": "Opticien-lunetier",
+      "famille": "sante",
+      "code": ["S", "R", "E"],
+      "quotidien": "Mesure la vue, conseille et ajuste les lunettes",
+      "matieres": ["sciences", "maths"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "fort"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 (BTS)",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "secretaire-medical",
+      "intitule": "Secrétaire médical(e)",
+      "famille": "sante",
+      "code": ["C", "S", "E"],
+      "quotidien": "Accueille les patients, gère rendez-vous et dossiers",
+      "matieres": ["francais", "sciences"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "court",
+        "formation": "Bac pro AGOrA ou titre pro (niveau bac)",
+        "voie3e": "2de pro"
+      }
+    },
+    {
+      "id": "professeur-des-ecoles",
+      "intitule": "Professeur(e) des écoles",
+      "famille": "social",
+      "code": ["S", "A", "E"],
+      "quotidien": "Enseigne toutes les matières à des enfants de 3 à 11 ans",
+      "matieres": ["francais", "maths", "arts"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Concours à bac+3 puis 2 ans de formation",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "professeur-de-college-ou-lycee",
+      "intitule": "Professeur(e) de collège ou lycée",
+      "famille": "social",
+      "code": ["S", "I", "A"],
+      "quotidien": "Enseigne sa matière préférée à des ados",
+      "matieres": ["au_choix"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "fort"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Concours à bac+3 puis 2 ans de formation",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "educateur-specialise",
+      "intitule": "Éducateur(trice) spécialisé(e)",
+      "famille": "social",
+      "code": ["S", "E", "A"],
+      "quotidien": "Accompagne des jeunes ou adultes en difficulté",
+      "matieres": ["francais", "histoire_geo"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+3 (DEES)",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "assistant-de-service-social",
+      "intitule": "Assistant(e) de service social",
+      "famille": "social",
+      "code": ["S", "E", "C"],
+      "quotidien": "Aide les familles dans leurs démarches et leurs droits",
+      "matieres": ["francais", "histoire_geo"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+3 (DEASS)",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "animateur-socioculturel",
+      "intitule": "Animateur(trice) socioculturel(le)",
+      "famille": "social",
+      "code": ["S", "E", "A"],
+      "quotidien": "Organise des activités pour enfants, ados ou seniors",
+      "matieres": ["arts", "eps", "francais"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "court",
+        "formation": "BPJEPS (niveau bac)",
+        "voie3e": "2de pro ou GT"
+      }
+    },
+    {
+      "id": "educateur-sportif",
+      "intitule": "Éducateur(trice) sportif(ve)",
+      "famille": "social",
+      "code": ["S", "R", "E"],
+      "quotidien": "Entraîne et fait progresser des sportifs",
+      "matieres": ["eps", "sciences"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "court",
+        "formation": "BPJEPS ou licence STAPS",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "accompagnant-educatif-et-social",
+      "intitule": "Accompagnant(e) éducatif et social",
+      "famille": "social",
+      "code": ["S", "R", "C"],
+      "quotidien": "Aide des personnes âgées ou handicapées au quotidien",
+      "matieres": ["francais", "eps"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "court",
+        "formation": "DEAES (niveau CAP)",
+        "voie3e": "CAP ou 2de pro"
+      }
+    },
+    {
+      "id": "psychologue",
+      "intitule": "Psychologue",
+      "famille": "social",
+      "code": ["S", "I", "A"],
+      "quotidien": "Écoute, évalue et aide des personnes en souffrance",
+      "matieres": ["francais", "sciences"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "seul",
+        "physique": "faible",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "conseiller-en-insertion-professionnelle",
+      "intitule": "Conseiller(ère) en insertion professionnelle",
+      "famille": "social",
+      "code": ["S", "E", "C"],
+      "quotidien": "Aide des adultes à trouver un emploi ou une formation",
+      "matieres": ["francais", "histoire_geo"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 (titre pro)",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "documentaliste",
+      "intitule": "Documentaliste",
+      "famille": "social",
+      "code": ["C", "I", "S"],
+      "quotidien": "Gère livres et ressources, aide à chercher l'information",
+      "matieres": ["francais", "histoire_geo", "langues"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "un_peu"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+3 à +5 (concours ou master)",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "macon",
+      "intitule": "Maçon(ne)",
+      "famille": "btp",
+      "code": ["R", "C", "E"],
+      "quotidien": "Monte les murs, coule les dalles d'une maison",
+      "matieres": ["maths", "techno", "eps"],
+      "cadre": {
+        "lieu": "exterieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "faible"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP ou bac pro",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "electricien",
+      "intitule": "Électricien(ne)",
+      "famille": "btp",
+      "code": ["R", "I", "C"],
+      "quotidien": "Installe et répare l'électricité des bâtiments",
+      "matieres": ["maths", "sciences", "techno"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "un_peu"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP ou bac pro MELEC",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "plombier-chauffagiste",
+      "intitule": "Plombier(ère)-chauffagiste",
+      "famille": "btp",
+      "code": ["R", "C", "I"],
+      "quotidien": "Installe sanitaires et chauffage, dépanne",
+      "matieres": ["maths", "techno"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "seul",
+        "physique": "fort",
+        "public": "un_peu"
+      },
+      "valeurs": ["autonomie"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP ou bac pro",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "menuisier",
+      "intitule": "Menuisier(ère)",
+      "famille": "btp",
+      "code": ["R", "A", "C"],
+      "quotidien": "Fabrique et pose portes, fenêtres, meubles en bois",
+      "matieres": ["techno", "maths", "arts"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "faible"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP ou bac pro",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "peintre-en-batiment",
+      "intitule": "Peintre en bâtiment",
+      "famille": "btp",
+      "code": ["R", "A", "C"],
+      "quotidien": "Prépare et décore murs et façades",
+      "matieres": ["arts", "techno"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "un_peu"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP ou bac pro",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "geometre-topographe",
+      "intitule": "Géomètre-topographe",
+      "famille": "btp",
+      "code": ["R", "I", "C"],
+      "quotidien": "Mesure les terrains et dessine les plans",
+      "matieres": ["maths", "techno", "histoire_geo"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "un_peu"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 (BTS)",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "conducteur-de-travaux",
+      "intitule": "Conducteur(trice) de travaux",
+      "famille": "btp",
+      "code": ["E", "R", "C"],
+      "quotidien": "Organise le chantier, les équipes et le budget",
+      "matieres": ["maths", "techno", "francais"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "un_peu"
+      },
+      "valeurs": ["gagner"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 à +5",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "architecte",
+      "intitule": "Architecte",
+      "famille": "btp",
+      "code": ["A", "I", "E"],
+      "quotidien": "Imagine et dessine bâtiments et quartiers",
+      "matieres": ["arts", "maths", "histoire_geo"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "un_peu"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5 (+1 an pour exercer en son nom)",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "mecanicien-automobile",
+      "intitule": "Mécanicien(ne) automobile",
+      "famille": "industrie",
+      "code": ["R", "I", "C"],
+      "quotidien": "Entretient et répare voitures et motos",
+      "matieres": ["techno", "sciences"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "un_peu"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP ou bac pro",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "mecanicien-aeronautique",
+      "intitule": "Mécanicien(ne) aéronautique",
+      "famille": "industrie",
+      "code": ["R", "I", "C"],
+      "quotidien": "Contrôle et répare les avions et hélicoptères",
+      "matieres": ["techno", "sciences", "langues"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "faible"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP ou bac pro aéronautique",
+        "voie3e": "2de pro"
+      }
+    },
+    {
+      "id": "technicien-de-maintenance-industrielle",
+      "intitule": "Technicien(ne) de maintenance industrielle",
+      "famille": "industrie",
+      "code": ["R", "I", "C"],
+      "quotidien": "Dépanne et règle les machines d'une usine",
+      "matieres": ["techno", "sciences", "maths"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "faible"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac pro puis BTS",
+        "voie3e": "2de pro"
+      }
+    },
+    {
+      "id": "soudeur-chaudronnier",
+      "intitule": "Soudeur(se) / chaudronnier(ère)",
+      "famille": "industrie",
+      "code": ["R", "C", "I"],
+      "quotidien": "Assemble et façonne des pièces en métal",
+      "matieres": ["techno", "maths"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "faible"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP ou bac pro",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "technicien-en-energies-renouvelables",
+      "intitule": "Technicien(ne) en énergies renouvelables",
+      "famille": "industrie",
+      "code": ["R", "I", "C"],
+      "quotidien": "Installe et entretient éoliennes et panneaux solaires",
+      "matieres": ["sciences", "techno", "maths"],
+      "cadre": {
+        "lieu": "exterieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "faible"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac pro puis BTS",
+        "voie3e": "2de pro ou GT"
+      }
+    },
+    {
+      "id": "ingenieur-mecanique-ou-aeronautique",
+      "intitule": "Ingénieur(e) mécanique ou aéronautique",
+      "famille": "industrie",
+      "code": ["I", "R", "C"],
+      "quotidien": "Conçoit et teste moteurs, avions, machines",
+      "matieres": ["maths", "sciences", "langues"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "developpeur-web-ou-logiciel",
+      "intitule": "Développeur(se) web ou logiciel",
+      "famille": "numerique",
+      "code": ["I", "C", "A"],
+      "quotidien": "Écrit le code des sites, applis et logiciels",
+      "matieres": ["maths", "techno", "langues"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 à +5",
+        "voie3e": "2de GT (ou bac pro CIEL puis BTS)"
+      }
+    },
+    {
+      "id": "technicien-informatique-et-reseaux",
+      "intitule": "Technicien(ne) informatique et réseaux",
+      "famille": "numerique",
+      "code": ["R", "I", "C"],
+      "quotidien": "Installe ordinateurs et réseaux, dépanne les utilisateurs",
+      "matieres": ["techno", "maths"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "un_peu"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac pro CIEL puis BTS",
+        "voie3e": "2de pro ou GT"
+      }
+    },
+    {
+      "id": "expert-en-cybersecurite",
+      "intitule": "Expert(e) en cybersécurité",
+      "famille": "numerique",
+      "code": ["I", "C", "R"],
+      "quotidien": "Protège les systèmes contre les attaques",
+      "matieres": ["maths", "techno", "langues"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "data-analyst-data-scientist",
+      "intitule": "Data analyst / data scientist",
+      "famille": "numerique",
+      "code": ["I", "C", "E"],
+      "quotidien": "Fait parler les données avec des statistiques",
+      "matieres": ["maths", "langues"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "ingenieur-en-robotique",
+      "intitule": "Ingénieur(e) en robotique",
+      "famille": "numerique",
+      "code": ["I", "R", "C"],
+      "quotidien": "Conçoit et programme des robots",
+      "matieres": ["maths", "sciences", "techno"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "concepteur-de-jeux-video",
+      "intitule": "Concepteur(trice) de jeux vidéo",
+      "famille": "numerique",
+      "code": ["A", "I", "E"],
+      "quotidien": "Invente les règles, les niveaux et l'univers d'un jeu",
+      "matieres": ["arts", "maths", "francais"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+3 à +5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "ux-ui-designer",
+      "intitule": "UX/UI designer",
+      "famille": "numerique",
+      "code": ["A", "E", "I"],
+      "quotidien": "Dessine des applis et des sites faciles à utiliser",
+      "matieres": ["arts", "techno", "francais"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "un_peu"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+3 à +5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "agriculteur-eleveur",
+      "intitule": "Agriculteur(trice) / éleveur(se)",
+      "famille": "nature",
+      "code": ["R", "E", "C"],
+      "quotidien": "Cultive, élève des animaux, gère son exploitation",
+      "matieres": ["sciences", "techno", "eps"],
+      "cadre": {
+        "lieu": "exterieur",
+        "equipe": "seul",
+        "physique": "fort",
+        "public": "faible"
+      },
+      "valeurs": ["autonomie"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAPa ou bac pro agricole, puis BTSA",
+        "voie3e": "2de pro agricole"
+      }
+    },
+    {
+      "id": "jardinier-paysagiste",
+      "intitule": "Jardinier(ère) paysagiste",
+      "famille": "nature",
+      "code": ["R", "A", "C"],
+      "quotidien": "Crée et entretient parcs et jardins",
+      "matieres": ["sciences", "arts", "eps"],
+      "cadre": {
+        "lieu": "exterieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "un_peu"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAPa ou bac pro",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "soigneur-animalier",
+      "intitule": "Soigneur(se) animalier(ère)",
+      "famille": "nature",
+      "code": ["R", "S", "I"],
+      "quotidien": "Nourrit et soigne les animaux d'un zoo ou d'un refuge",
+      "matieres": ["sciences", "eps"],
+      "cadre": {
+        "lieu": "exterieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "un_peu"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAPa ou bac pro, puis spécialisation",
+        "voie3e": "2de pro"
+      }
+    },
+    {
+      "id": "auxiliaire-specialise-veterinaire",
+      "intitule": "Auxiliaire spécialisé(e) vétérinaire",
+      "famille": "nature",
+      "code": ["S", "R", "C"],
+      "quotidien": "Accueille les clients, aide le vétérinaire pendant les soins",
+      "matieres": ["sciences", "francais"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "court",
+        "formation": "Formation ASV (niveau bac)",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "veterinaire",
+      "intitule": "Vétérinaire",
+      "famille": "nature",
+      "code": ["I", "R", "S"],
+      "quotidien": "Soigne les animaux de compagnie ou d'élevage",
+      "matieres": ["sciences", "maths"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+6",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "technicien-forestier",
+      "intitule": "Technicien(ne) forestier(ère)",
+      "famille": "nature",
+      "code": ["R", "I", "C"],
+      "quotidien": "Gère les forêts, choisit les arbres à couper ou planter",
+      "matieres": ["sciences", "histoire_geo"],
+      "cadre": {
+        "lieu": "exterieur",
+        "equipe": "seul",
+        "physique": "fort",
+        "public": "faible"
+      },
+      "valeurs": ["autonomie"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 (BTSA)",
+        "voie3e": "2de pro ou GT"
+      }
+    },
+    {
+      "id": "ingenieur-agronome",
+      "intitule": "Ingénieur(e) agronome",
+      "famille": "nature",
+      "code": ["I", "R", "E"],
+      "quotidien": "Améliore les cultures et l'alimentation de façon durable",
+      "matieres": ["sciences", "maths"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "un_peu"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "ecologue",
+      "intitule": "Écologue",
+      "famille": "nature",
+      "code": ["I", "R", "C"],
+      "quotidien": "Étudie faune et flore, mesure l'impact des projets sur la nature",
+      "matieres": ["sciences", "histoire_geo"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "faible"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "vendeur-conseil",
+      "intitule": "Vendeur(se)-conseil",
+      "famille": "commerce",
+      "code": ["E", "S", "C"],
+      "quotidien": "Accueille, conseille et vend en magasin",
+      "matieres": ["francais", "langues"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["gagner"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP ou bac pro commerce",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "commercial",
+      "intitule": "Commercial(e)",
+      "famille": "commerce",
+      "code": ["E", "C", "S"],
+      "quotidien": "Trouve des clients et négocie des contrats",
+      "matieres": ["francais", "langues", "maths"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "seul",
+        "physique": "faible",
+        "public": "fort"
+      },
+      "valeurs": ["gagner"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 (BTS NDRC)",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "conseiller-bancaire",
+      "intitule": "Conseiller(ère) bancaire",
+      "famille": "commerce",
+      "code": ["E", "C", "S"],
+      "quotidien": "Conseille les clients pour leur argent et leurs projets",
+      "matieres": ["maths", "francais"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "fort"
+      },
+      "valeurs": ["gagner"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 à +5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "agent-immobilier",
+      "intitule": "Agent(e) immobilier(ère)",
+      "famille": "commerce",
+      "code": ["E", "C", "S"],
+      "quotidien": "Fait visiter, vend et loue des logements",
+      "matieres": ["francais", "maths"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "seul",
+        "physique": "faible",
+        "public": "fort"
+      },
+      "valeurs": ["gagner"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 (BTS)",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "chef-d-entreprise",
+      "intitule": "Chef(fe) d'entreprise",
+      "famille": "commerce",
+      "code": ["E", "C", "A"],
+      "quotidien": "Crée sa société, décide, recrute",
+      "matieres": ["maths", "francais", "langues"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["autonomie"],
+      "acces": {
+        "niveau": "court",
+        "formation": "Tous niveaux",
+        "voie3e": "toutes voies"
+      }
+    },
+    {
+      "id": "comptable",
+      "intitule": "Comptable",
+      "famille": "commerce",
+      "code": ["C", "E", "I"],
+      "quotidien": "Tient les comptes et prépare les bilans d'une entreprise",
+      "matieres": ["maths", "francais"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "seul",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 à +3 (BTS, DCG)",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "assistant-de-gestion",
+      "intitule": "Assistant(e) de gestion",
+      "famille": "commerce",
+      "code": ["C", "E", "S"],
+      "quotidien": "Gère courrier, agendas, factures et dossiers",
+      "matieres": ["francais", "maths"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "un_peu"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac pro AGOrA puis BTS",
+        "voie3e": "2de pro ou GT"
+      }
+    },
+    {
+      "id": "coiffeur",
+      "intitule": "Coiffeur(se)",
+      "famille": "commerce",
+      "code": ["A", "S", "R"],
+      "quotidien": "Coupe, coiffe et conseille les clients",
+      "matieres": ["arts"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "seul",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP puis BP",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "estheticien",
+      "intitule": "Esthéticien(ne)",
+      "famille": "commerce",
+      "code": ["A", "S", "E"],
+      "quotidien": "Soigne la peau, maquille, conseille en beauté",
+      "matieres": ["arts", "sciences"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "seul",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP ou bac pro",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "gestionnaire-de-paie",
+      "intitule": "Gestionnaire de paie",
+      "famille": "commerce",
+      "code": ["C", "E", "I"],
+      "quotidien": "Calcule les salaires et prépare les fiches de paie",
+      "matieres": ["maths", "francais"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "seul",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 (BTS)",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "controleur-de-gestion",
+      "intitule": "Contrôleur(se) de gestion",
+      "famille": "commerce",
+      "code": ["C", "I", "E"],
+      "quotidien": "Suit les dépenses et aide la direction à décider",
+      "matieres": ["maths", "langues"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["gagner"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "graphiste",
+      "intitule": "Graphiste",
+      "famille": "arts",
+      "code": ["A", "R", "E"],
+      "quotidien": "Crée logos, affiches et visuels",
+      "matieres": ["arts", "francais"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "seul",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+3 (DN MADE)",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "illustrateur-auteur-de-bd",
+      "intitule": "Illustrateur(trice) / auteur(e) de BD",
+      "famille": "arts",
+      "code": ["A", "I", "R"],
+      "quotidien": "Dessine pour des livres, des BD, des jeux",
+      "matieres": ["arts", "francais"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "seul",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+3 à +5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "styliste-de-mode",
+      "intitule": "Styliste de mode",
+      "famille": "arts",
+      "code": ["A", "E", "R"],
+      "quotidien": "Imagine et dessine des vêtements",
+      "matieres": ["arts", "techno"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+3 (DN MADE)",
+        "voie3e": "2de GT ou bac pro couture"
+      }
+    },
+    {
+      "id": "photographe",
+      "intitule": "Photographe",
+      "famille": "arts",
+      "code": ["A", "R", "E"],
+      "quotidien": "Prend et retouche des photos",
+      "matieres": ["arts", "techno"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "seul",
+        "physique": "modere",
+        "public": "un_peu"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP, bac pro ou BTS",
+        "voie3e": "2de pro ou GT"
+      }
+    },
+    {
+      "id": "monteur-video-technicien-audiovisuel",
+      "intitule": "Monteur(se) vidéo / technicien(ne) audiovisuel",
+      "famille": "arts",
+      "code": ["A", "R", "I"],
+      "quotidien": "Filme, monte, règle le son et l'image",
+      "matieres": ["arts", "techno"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "faible"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 (BTS audiovisuel)",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "musicien-chanteur",
+      "intitule": "Musicien(ne) / chanteur(se)",
+      "famille": "arts",
+      "code": ["A", "E", "S"],
+      "quotidien": "Compose, répète, joue en concert",
+      "matieres": ["arts"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "court",
+        "formation": "Conservatoire ou école, niveau variable",
+        "voie3e": "2de GT ou TMD"
+      }
+    },
+    {
+      "id": "comedien",
+      "intitule": "Comédien(ne)",
+      "famille": "arts",
+      "code": ["A", "E", "S"],
+      "quotidien": "Joue au théâtre, au cinéma, à la télé",
+      "matieres": ["francais", "arts"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "court",
+        "formation": "École ou conservatoire, niveau variable",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "journaliste",
+      "intitule": "Journaliste",
+      "famille": "arts",
+      "code": ["A", "E", "S"],
+      "quotidien": "Enquête, interroge, raconte l'actualité",
+      "matieres": ["francais", "langues", "histoire_geo"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "un_peu"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "charge-de-communication",
+      "intitule": "Chargé(e) de communication",
+      "famille": "arts",
+      "code": ["E", "A", "S"],
+      "quotidien": "Fait connaître une entreprise : réseaux sociaux, événements",
+      "matieres": ["francais", "langues", "arts"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "un_peu"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+3 à +5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "cuisinier",
+      "intitule": "Cuisinier(ère)",
+      "famille": "hotellerie",
+      "code": ["R", "A", "E"],
+      "quotidien": "Prépare les plats, de l'entrée au dessert",
+      "matieres": ["techno", "arts", "eps"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "faible"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP ou bac pro cuisine",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "patissier",
+      "intitule": "Pâtissier(ère)",
+      "famille": "hotellerie",
+      "code": ["R", "A", "C"],
+      "quotidien": "Fabrique gâteaux, viennoiseries et chocolats",
+      "matieres": ["arts", "maths"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "faible"
+      },
+      "valeurs": ["creer"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "boulanger",
+      "intitule": "Boulanger(ère)",
+      "famille": "hotellerie",
+      "code": ["R", "C", "E"],
+      "quotidien": "Pétrit et cuit le pain chaque jour",
+      "matieres": ["techno", "maths"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "un_peu"
+      },
+      "valeurs": ["autonomie"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP",
+        "voie3e": "CAP"
+      }
+    },
+    {
+      "id": "serveur-commis-de-salle",
+      "intitule": "Serveur(se) / commis de salle",
+      "famille": "hotellerie",
+      "code": ["E", "S", "R"],
+      "quotidien": "Accueille et sert les clients au restaurant",
+      "matieres": ["langues", "francais", "eps"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP ou bac pro",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "receptionniste-d-hotel",
+      "intitule": "Réceptionniste d'hôtel",
+      "famille": "hotellerie",
+      "code": ["C", "E", "S"],
+      "quotidien": "Accueille les clients, gère les réservations",
+      "matieres": ["langues", "francais"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "fort"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac pro puis BTS",
+        "voie3e": "2de pro ou 2de STHR"
+      }
+    },
+    {
+      "id": "directeur-d-hotel-ou-de-restaurant",
+      "intitule": "Directeur(trice) d'hôtel ou de restaurant",
+      "famille": "hotellerie",
+      "code": ["E", "S", "C"],
+      "quotidien": "Dirige les équipes, gère budget et qualité",
+      "matieres": ["langues", "maths", "francais"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["gagner"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+3 à +5",
+        "voie3e": "2de STHR ou GT"
+      }
+    },
+    {
+      "id": "dieteticien",
+      "intitule": "Diététicien(ne)",
+      "famille": "hotellerie",
+      "code": ["I", "S", "C"],
+      "quotidien": "Conseille pour bien manger, adapte les menus aux malades",
+      "matieres": ["sciences", "francais"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "seul",
+        "physique": "faible",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+3 (BUT)",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "technicien-qualite-en-agroalimentaire",
+      "intitule": "Technicien(ne) qualité en agroalimentaire",
+      "famille": "hotellerie",
+      "code": ["I", "C", "R"],
+      "quotidien": "Contrôle l'hygiène et la qualité des aliments",
+      "matieres": ["sciences", "maths"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "faible"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 (BTS)",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "conducteur-routier",
+      "intitule": "Conducteur(trice) routier(ère)",
+      "famille": "transport",
+      "code": ["R", "C", "E"],
+      "quotidien": "Transporte des marchandises en camion",
+      "matieres": ["histoire_geo", "techno"],
+      "cadre": {
+        "lieu": "exterieur",
+        "equipe": "seul",
+        "physique": "modere",
+        "public": "faible"
+      },
+      "valeurs": ["autonomie"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP ou titre pro, permis poids lourd",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "agent-logistique-cariste",
+      "intitule": "Agent(e) logistique / cariste",
+      "famille": "transport",
+      "code": ["R", "C", "E"],
+      "quotidien": "Reçoit, range et prépare les commandes en entrepôt",
+      "matieres": ["maths", "eps"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "faible"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "court",
+        "formation": "CAP ou bac pro logistique",
+        "voie3e": "CAP / 2de pro"
+      }
+    },
+    {
+      "id": "responsable-logistique",
+      "intitule": "Responsable logistique",
+      "famille": "transport",
+      "code": ["E", "C", "I"],
+      "quotidien": "Organise stocks et transports pour livrer à temps",
+      "matieres": ["maths", "langues"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "un_peu"
+      },
+      "valeurs": ["gagner"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+3 à +5",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "pilote-de-ligne",
+      "intitule": "Pilote de ligne",
+      "famille": "transport",
+      "code": ["R", "I", "E"],
+      "quotidien": "Pilote des avions de passagers",
+      "matieres": ["maths", "sciences", "langues"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["gagner"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+3 à +5 (ENAC ou école privée)",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "controleur-aerien",
+      "intitule": "Contrôleur(se) aérien(ne)",
+      "famille": "transport",
+      "code": ["I", "C", "E"],
+      "quotidien": "Guide les avions depuis la tour de contrôle",
+      "matieres": ["maths", "langues", "sciences"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Concours ENAC après bac+2",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "hotesse-de-l-air-steward",
+      "intitule": "Hôtesse de l'air / steward",
+      "famille": "transport",
+      "code": ["S", "E", "C"],
+      "quotidien": "Veille à la sécurité et au confort des passagers",
+      "matieres": ["langues", "eps"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "fort"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "court",
+        "formation": "Bac + certificat CCA",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "conseiller-en-voyages",
+      "intitule": "Conseiller(ère) en voyages",
+      "famille": "transport",
+      "code": ["E", "S", "C"],
+      "quotidien": "Conçoit et vend des séjours",
+      "matieres": ["langues", "histoire_geo"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "fort"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 (BTS tourisme)",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "policier",
+      "intitule": "Policier(ère)",
+      "famille": "securite",
+      "code": ["R", "S", "E"],
+      "quotidien": "Protège les habitants, enquête, intervient",
+      "matieres": ["eps", "francais"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "court",
+        "formation": "Concours de gardien de la paix (niveau bac)",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "gendarme",
+      "intitule": "Gendarme",
+      "famille": "securite",
+      "code": ["R", "S", "E"],
+      "quotidien": "Assure la sécurité, surtout en zone rurale",
+      "matieres": ["eps", "histoire_geo"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "fort"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "court",
+        "formation": "Concours de sous-officier (niveau bac)",
+        "voie3e": "2de GT ou pro"
+      }
+    },
+    {
+      "id": "sapeur-pompier",
+      "intitule": "Sapeur-pompier",
+      "famille": "securite",
+      "code": ["R", "S", "E"],
+      "quotidien": "Éteint les incendies, secourt les blessés",
+      "matieres": ["eps", "sciences"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "fort"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "court",
+        "formation": "Concours ou volontariat (dès 16 ans)",
+        "voie3e": "toutes voies"
+      }
+    },
+    {
+      "id": "militaire-du-rang",
+      "intitule": "Militaire du rang",
+      "famille": "securite",
+      "code": ["R", "C", "E"],
+      "quotidien": "Sert dans l'armée de terre, de l'air ou la marine",
+      "matieres": ["eps", "histoire_geo"],
+      "cadre": {
+        "lieu": "exterieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "faible"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "court",
+        "formation": "Engagement dès 17 ans, sans diplôme exigé",
+        "voie3e": "toutes voies"
+      }
+    },
+    {
+      "id": "avocat",
+      "intitule": "Avocat(e)",
+      "famille": "securite",
+      "code": ["E", "I", "S"],
+      "quotidien": "Défend et conseille ses clients devant la justice",
+      "matieres": ["francais", "histoire_geo", "langues"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "seul",
+        "physique": "faible",
+        "public": "fort"
+      },
+      "valeurs": ["gagner"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+6 à +7",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "magistrat-juge",
+      "intitule": "Magistrat(e) / juge",
+      "famille": "securite",
+      "code": ["I", "E", "S"],
+      "quotidien": "Juge les affaires et rend les décisions",
+      "matieres": ["francais", "histoire_geo"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "seul",
+        "physique": "faible",
+        "public": "un_peu"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5 puis École nationale de la magistrature",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "assistant-juridique",
+      "intitule": "Assistant(e) juridique",
+      "famille": "securite",
+      "code": ["C", "E", "I"],
+      "quotidien": "Prépare les dossiers d'un avocat ou d'un notaire",
+      "matieres": ["francais", "histoire_geo"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "un_peu"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 à +3",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "agent-administratif",
+      "intitule": "Agent(e) administratif(ve)",
+      "famille": "securite",
+      "code": ["C", "E", "S"],
+      "quotidien": "Traite les dossiers et accueille le public d'une administration",
+      "matieres": ["francais", "maths"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "un_peu"
+      },
+      "valeurs": ["securite"],
+      "acces": {
+        "niveau": "court",
+        "formation": "Concours de catégorie C ou bac pro AGOrA",
+        "voie3e": "2de pro"
+      }
+    },
+    {
+      "id": "technicien-de-laboratoire",
+      "intitule": "Technicien(ne) de laboratoire",
+      "famille": "sciences",
+      "code": ["I", "R", "C"],
+      "quotidien": "Réalise analyses et expériences",
+      "matieres": ["sciences", "maths"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "faible"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+2 à +3 (BTS, BUT)",
+        "voie3e": "2de GT (bac STL)"
+      }
+    },
+    {
+      "id": "chercheur-en-biologie",
+      "intitule": "Chercheur(se) en biologie",
+      "famille": "sciences",
+      "code": ["I", "R", "A"],
+      "quotidien": "Mène des expériences pour comprendre le vivant",
+      "matieres": ["sciences", "maths", "langues"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+8",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "ingenieur-chimiste",
+      "intitule": "Ingénieur(e) chimiste",
+      "famille": "sciences",
+      "code": ["I", "R", "C"],
+      "quotidien": "Invente des matériaux et des produits plus sûrs",
+      "matieres": ["sciences", "maths"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "ingenieur-biomedical",
+      "intitule": "Ingénieur(e) biomédical(e)",
+      "famille": "sciences",
+      "code": ["I", "R", "S"],
+      "quotidien": "Conçoit et entretient les machines des hôpitaux",
+      "matieres": ["sciences", "maths", "techno"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "un_peu"
+      },
+      "valeurs": ["aider"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "astrophysicien",
+      "intitule": "Astrophysicien(ne)",
+      "famille": "sciences",
+      "code": ["I", "A", "R"],
+      "quotidien": "Étudie les étoiles, les planètes, l'univers",
+      "matieres": ["maths", "sciences", "langues"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+8",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "meteorologue",
+      "intitule": "Météorologue",
+      "famille": "sciences",
+      "code": ["I", "C", "R"],
+      "quotidien": "Analyse les données pour prévoir le temps",
+      "matieres": ["maths", "sciences", "histoire_geo"],
+      "cadre": {
+        "lieu": "interieur",
+        "equipe": "equipe",
+        "physique": "faible",
+        "public": "faible"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "moyen",
+        "formation": "Bac+3 à +5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "geologue",
+      "intitule": "Géologue",
+      "famille": "sciences",
+      "code": ["I", "R", "C"],
+      "quotidien": "Étudie les roches, le sous-sol, les risques naturels",
+      "matieres": ["sciences", "histoire_geo"],
+      "cadre": {
+        "lieu": "mixte",
+        "equipe": "equipe",
+        "physique": "modere",
+        "public": "faible"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5",
+        "voie3e": "2de GT"
+      }
+    },
+    {
+      "id": "archeologue",
+      "intitule": "Archéologue",
+      "famille": "sciences",
+      "code": ["I", "A", "R"],
+      "quotidien": "Fouille et étudie les traces du passé",
+      "matieres": ["histoire_geo", "sciences", "francais"],
+      "cadre": {
+        "lieu": "exterieur",
+        "equipe": "equipe",
+        "physique": "fort",
+        "public": "faible"
+      },
+      "valeurs": ["apprendre"],
+      "acces": {
+        "niveau": "long",
+        "formation": "Bac+5 à +8",
+        "voie3e": "2de GT"
+      }
+    }
+  ]
+}

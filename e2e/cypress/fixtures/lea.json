@@ -1,0 +1,50 @@
+{
+  "activites": {
+    "A1": 3,
+    "A2": 1,
+    "A3": 1,
+    "A4": 1,
+    "A5": 4,
+    "A6": 4,
+    "A7": 2,
+    "A8": 1,
+    "A9": 4,
+    "A10": 4,
+    "A11": 4,
+    "A12": 1,
+    "A13": 4,
+    "A14": 4,
+    "A15": 4,
+    "A16": 3,
+    "A17": 4,
+    "A18": 3,
+    "A19": 1,
+    "A20": 1,
+    "A21": 4,
+    "A22": 1,
+    "A23": 1,
+    "A24": 1
+  },
+  "matieres": {
+    "maths": 2,
+    "sciences": 3,
+    "techno": 1,
+    "francais": 4,
+    "langues": 3,
+    "histoire_geo": 3,
+    "arts": 4,
+    "eps": 2
+  },
+  "cadre": {
+    "lieu": "interieur",
+    "equipe": "equipe",
+    "physique": "non",
+    "public": "oui",
+    "valeur": "aider"
+  },
+  "etudes": {
+    "duree": "moyen",
+    "apprentissage": "les_deux",
+    "exclus": []
+  }
+}

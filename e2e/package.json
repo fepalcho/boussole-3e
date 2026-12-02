@@ -1,0 +1,24 @@
+{
+  "name": "e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "cy:run": "cypress run",
+    "cy:open": "cypress open",
+    "typecheck": "tsc --noEmit"
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": "cypress/e2e/etapes/**/*.ts"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
+    "@testing-library/cypress": "^10.1.3",
+    "@types/node": "^26.6.11",
+    "axe-core": "^4.14.1",
+    "cypress": "^15.21.2",
+    "cypress-axe": "^1.7.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

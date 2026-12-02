@@ -1,0 +1,50 @@
+# Mises à jour automatiques des dépendances, proposées en PR vers dev.
+# Règle : on ne fusionne pas une PR Dependabot parce qu'elle est verte. On vérifie les
+# contraintes (versions exigées par Angular/NestJS, version de Node en production) et on
+# ignore une version majeure incompatible avec « @dependabot ignore this major version ».
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ['/', '/frontend', '/backend', '/e2e']
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Paris
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      # Paquets qui doivent avancer ensemble, sinon le build casse.
+      angular:
+        patterns: ['@angular/*', '@angular-devkit/*', 'angular-eslint', '@angular-eslint/*']
+      nestjs:
+        patterns: ['@nestjs/*']
+      vitest:
+        patterns: ['vitest', '@vitest/*']
+      cypress:
+        patterns:
+          [
+            'cypress',
+            '@badeball/cypress-cucumber-preprocessor',
+            '@bahmutov/cypress-esbuild-preprocessor',
+            '@testing-library/cypress',
+            'cypress-axe',
+            'axe-core',
+          ]
+      # Le reste : mineures et correctifs regroupés dans une seule PR.
+      mineures-et-correctifs:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: '/'
+    target-branch: dev
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ['*']

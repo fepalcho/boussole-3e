@@ -44,6 +44,9 @@ jobs:
       - name: Formatage (Prettier)
         run: npm run format:check
 
+      - name: Tests des scripts de la CI
+        run: npm run test:scripts
+
       - name: Lint du front
         run: npm run lint --prefix frontend
 
@@ -119,3 +122,22 @@ jobs:
             e2e/logs
             e2e/cypress/screenshots
           retention-days: 7
+
+  jira:
+    name: jira
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Pas de npm ci : le script n'a aucune dépendance (fetch est fourni par Node).
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Gherkin identique entre Jira et les fichiers .feature
+        run: node scripts/jira-gherkin.mjs
+        env:
+          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}

@@ -8,7 +8,8 @@
   "scripts": {
     "prepare": "husky",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:scripts": "node --test scripts/*.test.mjs"
   },
   "lint-staged": {
     "*.{ts,html,scss,json,md,yml,yaml}": "prettier --write"

@@ -13,7 +13,7 @@ export function normaliser(texte) {
   return texte
     .replace(/\r\n?/g, '\n')
     .split('\n')
-    .map((l) => l.replace(/\s+$/, ''))
+    .map((l) => l.trimEnd())
     .join('\n')
     .trim();
 }

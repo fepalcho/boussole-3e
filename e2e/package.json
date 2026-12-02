@@ -19,6 +19,7 @@
     "cypress": "^15.21.2",
     "cypress-axe": "^1.7.0",
     "esbuild": "^0.28.2",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "wait-on": "^9.5.1"
   }
 }

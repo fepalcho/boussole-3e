@@ -1,37 +1,24 @@
 import { Before, Given, Then, When } from '@badeball/cypress-cucumber-preprocessor';
-import { cartes, repondreCommeLea, type Reponses } from './commun';
-
-interface Eleve {
-  sub: string;
-  email: string;
-  nom: string;
-}
-
-const ELEVES: Record<string, Eleve> = {
-  Léa: { sub: 'eleve-lea', email: 'lea@exemple.test', nom: 'Léa' },
-  Tom: { sub: 'eleve-tom', email: 'tom@exemple.test', nom: 'Tom' },
-};
+import {
+  ELEVES,
+  connecter,
+  indiquerAge,
+  retrouverMesPistes,
+  terminerQuestionnaire as terminer,
+  type Eleve,
+  type Reponses,
+} from './commun';
 
 // Chaque scénario repart d'une base vide et d'un émulateur sans compte : tests indépendants.
-Before({ tags: '@BOUS-4' }, () => {
+Before({ tags: '@BOUS-4 or @BOUS-5' }, () => {
   cy.task('reinitialiser');
 });
-
-/** Connexion Google via l'émulateur Firebase Auth (la vraie fenêtre Google n'existe pas en test). */
-const connecter = (eleve: Eleve) => {
-  cy.visit('/');
-  cy.window().its('__boussoleTest').invoke('connexion', eleve.sub, eleve.email, eleve.nom);
-  cy.findByRole('button', { name: 'Se déconnecter' }).should('be.visible');
-};
 
 /** Jeton d'identité d'un élève, obtenu auprès de l'émulateur, pour appeler l'API directement. */
 const jeton = (eleve: Eleve) => cy.task<string>('jetonGoogle', eleve);
 
-const terminerQuestionnaire = () => {
-  cy.findByRole('link', { name: 'Commencer le questionnaire' }).click();
-  repondreCommeLea();
-  cartes().should('have.length', 10);
-};
+// BOUS-4 : élève de 15 ans ou plus, aucun accord parental n'est nécessaire.
+const terminerQuestionnaire = () => terminer(() => indiquerAge('15 ans ou plus'));
 
 Given('je suis connecté avec mon compte Google', () => {
   connecter(ELEVES.Léa);
@@ -52,14 +39,7 @@ When('je me déconnecte puis je me reconnecte', () => {
   connecter(ELEVES.Léa);
 });
 
-Then('je retrouve mes 10 pistes de métiers', () => {
-  cy.findByRole('link', { name: 'Mes derniers résultats' }).click();
-  cartes().should('have.length', 10);
-  cartes()
-    .first()
-    .findByRole('heading', { level: 2 })
-    .should('have.text', 'Auxiliaire de puériculture');
-});
+Then('je retrouve mes 10 pistes de métiers', retrouverMesPistes);
 
 Given('Léa et Tom ont chacun terminé le questionnaire', () => {
   cy.fixture<Reponses>('lea.json').then((reponses) => {
@@ -69,7 +49,7 @@ Given('Léa et Tom ont chacun terminé le questionnaire', () => {
           method: 'POST',
           url: '/api/moi/resultat',
           headers: { Authorization: `Bearer ${t}` },
-          body: reponses,
+          body: { reponses, age: '15_ou_plus' },
         }).then(({ body }) => cy.wrap(body.id).as(`resultat${prenom}`));
       });
     }

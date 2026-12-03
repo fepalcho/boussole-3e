@@ -9,6 +9,18 @@ const MONGODB_URI = process.env.MONGODB_URI ?? 'mongodb://localhost:27017';
 const MONGODB_DB = process.env.MONGODB_DB ?? 'boussole_test';
 const EMULATEUR = process.env.FIREBASE_AUTH_EMULATOR_URL ?? 'http://localhost:9099';
 const PROJET = process.env.FIREBASE_PROJECT_ID ?? 'demo-boussole';
+// Mailpit capture les e-mails envoyés par l'API (serveur SMTP de test, rien ne sort).
+const MAILPIT = process.env.MAILPIT_URL ?? 'http://localhost:8025';
+
+interface ResumeCourriel {
+  ID: string;
+}
+
+const mailpit = async <T>(chemin: string, init?: RequestInit): Promise<T> => {
+  const r = await fetch(`${MAILPIT}/api/v1/${chemin}`, init);
+  if (!r.ok) throw new Error(`Mailpit : HTTP ${r.status}`);
+  return (r.headers.get('content-type')?.includes('json') ? r.json() : null) as T;
+};
 
 export default defineConfig({
   e2e: {
@@ -32,7 +44,25 @@ export default defineConfig({
             method: 'DELETE',
           });
           if (!r.ok) throw new Error(`Émulateur Auth : HTTP ${r.status}`);
+          await mailpit('messages', { method: 'DELETE' });
           return null;
+        },
+        /** Nombre d'e-mails capturés par Mailpit. */
+        async compterCourriels() {
+          return (await mailpit<{ total: number }>('messages')).total;
+        },
+        /** Texte du dernier e-mail reçu par un destinataire (attend jusqu'à 10 s). */
+        async dernierCourriel(destinataire: string) {
+          for (let essai = 0; essai < 20; essai++) {
+            const { messages } = await mailpit<{ messages: ResumeCourriel[] }>(
+              `search?query=${encodeURIComponent(`to:"${destinataire}"`)}&limit=1`,
+            );
+            if (messages.length) {
+              return (await mailpit<{ Text: string }>(`message/${messages[0].ID}`)).Text;
+            }
+            await new Promise((ok) => setTimeout(ok, 500));
+          }
+          throw new Error(`Aucun e-mail reçu par ${destinataire}`);
         },
         /** Nombre de résultats enregistrés dans la base de test. */
         async compterResultats() {

@@ -81,17 +81,23 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # Base MongoDB jetable (conteneur détruit en fin de job) et émulateur Firebase Auth hors ligne :
-    # aucun vrai compte ni vraie donnée d'élève.
+    # Base MongoDB jetable (conteneur détruit en fin de job), émulateur Firebase Auth hors ligne et
+    # Mailpit, serveur SMTP de test qui capture les e-mails : aucun vrai compte, aucun envoi réel.
     services:
       mongo:
         image: mongo:8
         ports: ['27017:27017']
+      mailpit:
+        image: axllent/mailpit:v1.34.1@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
+        ports: ['1025:1025', '8025:8025']
     env:
       MONGODB_URI: mongodb://localhost:27017
       MONGODB_DB: boussole_test
       FIREBASE_PROJECT_ID: demo-boussole
       FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
+      SMTP_HOST: localhost
+      SMTP_PORT: 1025
+      APP_URL: http://localhost:4200
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

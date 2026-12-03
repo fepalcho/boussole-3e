@@ -38,8 +38,8 @@ jobs:
       - name: Installation
         run: |
           npm ci --ignore-scripts
-          npm ci --prefix frontend
-          npm ci --prefix backend
+          npm ci --ignore-scripts --prefix frontend
+          npm ci --ignore-scripts --prefix backend
 
       - name: Formatage (Prettier)
         run: npm run format:check
@@ -94,10 +94,10 @@ jobs:
 
       - name: Installation
         run: |
-          npm ci --prefix frontend
-          npm ci --prefix backend
-          npm ci --prefix e2e
-          npx --prefix e2e cypress install
+          npm ci --ignore-scripts --prefix frontend
+          npm ci --ignore-scripts --prefix backend
+          npm ci --ignore-scripts --prefix e2e
+          e2e/node_modules/.bin/cypress install
 
       - name: Vérification des types des étapes Cucumber
         run: npm run typecheck --prefix e2e
@@ -107,8 +107,8 @@ jobs:
           npm run build --prefix backend
           mkdir -p e2e/logs
           (cd backend && node dist/main.js > ../e2e/logs/api.log 2>&1 &)
-          (cd frontend && npx ng serve --port 4200 > ../e2e/logs/front.log 2>&1 &)
-          npx --yes wait-on@8 --timeout 180000 http://localhost:3000/api/health http://localhost:4200
+          (cd frontend && npm start -- --port 4200 > ../e2e/logs/front.log 2>&1 &)
+          e2e/node_modules/.bin/wait-on --timeout 180000 http://localhost:3000/api/health http://localhost:4200
 
       - name: Tests e2e (Cypress + Cucumber)
         run: npm run cy:run --prefix e2e
@@ -141,3 +141,52 @@ jobs:
           JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
           JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
           JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+
+  sonar:
+    name: sonar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Jeton Sonar présent ?
+        id: jeton
+        run: |
+          if [ -z "$SONAR_TOKEN" ]; then
+            echo "::warning::SONAR_TOKEN absent : analyse SonarQube Cloud ignorée."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.jeton.outputs.present == 'true'
+        with:
+          fetch-depth: 0 # historique complet : Sonar attribue chaque ligne nouvelle au bon commit
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.jeton.outputs.present == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            backend/package-lock.json
+
+      - name: Tests unitaires avec rapports lcov
+        if: steps.jeton.outputs.present == 'true'
+        run: |
+          npm ci --ignore-scripts --prefix frontend
+          npm ci --ignore-scripts --prefix backend
+          npm run test:ci --prefix frontend
+          npm run test:cov --prefix backend
+          # Les chemins des rapports sont relatifs à chaque sous-dossier : on les préfixe
+          # pour qu'ils soient relatifs à la racine du dépôt, comme les sources vues par Sonar.
+          sed -i 's#^SF:#SF:frontend/#' frontend/coverage/frontend/lcov.info
+          sed -i 's#^SF:#SF:backend/#' backend/coverage/lcov.info
+
+      - name: Analyse SonarQube Cloud
+        if: steps.jeton.outputs.present == 'true'
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

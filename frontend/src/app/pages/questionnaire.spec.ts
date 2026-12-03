@@ -51,9 +51,9 @@ describe('QuestionnairePage', () => {
               route = 'classer';
               return reponseApi;
             },
-            enregistrer: (r: Reponses) => {
+            enregistrer: (r: Reponses, age: string, emailParent?: string) => {
               envoye = r;
-              route = 'enregistrer';
+              route = `enregistrer ${age} ${emailParent ?? '-'}`;
               return reponseApi;
             },
           },
@@ -165,7 +165,7 @@ describe('QuestionnairePage', () => {
     expect(el.textContent).toContain('Chargement du questionnaire…');
   });
 
-  it('enregistre le résultat quand l’élève est connecté', async () => {
+  const derniereEtapeConnecte = async () => {
     await monter(of(questionnaire), true);
     const page = fixture.componentInstance as unknown as {
       index: { set(i: number): void };
@@ -174,9 +174,51 @@ describe('QuestionnairePage', () => {
     page.reponses.set({ D1: 'court' });
     page.index.set(3);
     await rendu();
+  };
+  const saisirEmail = async (valeur: string) => {
+    const champ = el.querySelector<HTMLInputElement>('#email-parent')!;
+    champ.value = valeur;
+    champ.dispatchEvent(new Event('input'));
+    await rendu();
+  };
+
+  it('ne demande pas l’âge à un élève non connecté', async () => {
+    await monter();
+    (fixture.componentInstance as unknown as { index: { set(i: number): void } }).index.set(3);
+    await rendu();
+    expect(el.textContent).not.toContain('As-tu 15 ans ou plus ?');
+  });
+
+  it('connecté, 15 ans ou plus : exige la tranche d’âge puis enregistre', async () => {
+    await derniereEtapeConnecte();
     bouton('Voir mes métiers').click();
     await rendu();
-    expect(route).toBe('enregistrer');
+    expect(alerte()).toBe('Il reste 1 question sans réponse.');
+    expect(route).toBeUndefined();
+
+    cocher('As-tu 15 ans ou plus ?', '15 ans ou plus');
+    await rendu();
+    expect(el.querySelector('#email-parent')).toBeNull();
+    bouton('Voir mes métiers').click();
+    await rendu();
+    expect(route).toBe('enregistrer 15_ou_plus -');
     expect(navigate).toHaveBeenCalledWith(['/resultats']);
+  });
+
+  it('connecté, moins de 15 ans : exige un e-mail de parent valide', async () => {
+    await derniereEtapeConnecte();
+    cocher('As-tu 15 ans ou plus ?', 'Moins de 15 ans');
+    await rendu();
+    await saisirEmail('parent');
+    bouton('Voir mes métiers').click();
+    await rendu();
+    expect(alerte()).toBe('Il reste 1 question sans réponse.');
+    expect(el.querySelector('#email-parent')?.getAttribute('aria-invalid')).toBe('true');
+    expect(route).toBeUndefined();
+
+    await saisirEmail(' parent@exemple.fr ');
+    bouton('Voir mes métiers').click();
+    await rendu();
+    expect(route).toBe('enregistrer moins_de_15 parent@exemple.fr');
   });
 });

@@ -1,3 +1,4 @@
+import { AccordPage } from './pages/accord';
 import { Routes } from '@angular/router';
 import { Accueil } from './pages/accueil';
 import { QuestionnairePage } from './pages/questionnaire';
@@ -9,5 +10,6 @@ export const routes: Routes = [
   { path: 'questionnaire', component: QuestionnairePage, title: 'Questionnaire · Boussole 3e' },
   { path: 'resultats', component: ResultatsPage, title: 'Tes pistes de métiers · Boussole 3e' },
   { path: 'compte', component: ComptePage, title: 'Mon compte · Boussole 3e' },
+  { path: 'accord/:jeton', component: AccordPage, title: 'Accord parental · Boussole 3e' },
   { path: '**', redirectTo: '' },
 ];

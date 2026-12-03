@@ -54,3 +54,12 @@ export interface Resultat {
   profil: { code: string[]; plat: boolean };
   recommandations: Recommandation[];
 }
+
+/** Tranche d'âge déclarée par l'élève connecté avant la sauvegarde (accord parental sous 15 ans). */
+export type TrancheAge = '15_ou_plus' | 'moins_de_15';
+
+/** Réponse de la sauvegarde : enregistré tout de suite, ou en attente de l'accord d'un parent. */
+export type ResultatSauvegarde = Resultat & { statut: 'enregistre' | 'en_attente' };
+
+/** Dernier résultat de l'élève connecté, ou seulement le signal d'une demande d'accord en cours. */
+export type DernierResultat = (Resultat & { statut: 'enregistre' }) | { statut: 'en_attente' };

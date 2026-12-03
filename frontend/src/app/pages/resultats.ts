@@ -28,6 +28,7 @@ export class ResultatsPage {
   private readonly service = inject(OrientationService);
   protected readonly auth = inject(AuthService);
   protected readonly resultat = this.service.resultat;
+  protected readonly enAttente = this.service.enAttente;
   protected readonly chargement = signal(false);
   /** Une seule tentative par affichage : un 404 ne doit pas relancer l'appel en boucle. */
   private tentee = false;

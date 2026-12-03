@@ -1,5 +1,6 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from '../auth/auth.service';
 import { OrientationService } from '../orientation/orientation.service';
 import type { Questionnaire as Contenu, Reponses } from '../orientation/orientation.types';
 
@@ -78,6 +79,7 @@ export function construireEtapes(c: Contenu): Etape[] {
 })
 export class QuestionnairePage {
   private readonly service = inject(OrientationService);
+  private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly titre = viewChild<ElementRef<HTMLElement>>('titre');
 
@@ -160,7 +162,10 @@ export class QuestionnairePage {
       etudes: { ...(bloc('etudes') as Record<string, string>), exclus: this.exclus() },
     };
     this.envoi.set(true);
-    this.service.classer(reponses).subscribe({
+    const envoi = this.auth.connecte()
+      ? this.service.enregistrer(reponses)
+      : this.service.classer(reponses);
+    envoi.subscribe({
       next: () => this.router.navigate(['/resultats']),
       error: () => {
         this.envoi.set(false);

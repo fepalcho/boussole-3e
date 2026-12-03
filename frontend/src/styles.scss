@@ -87,6 +87,39 @@ a {
   max-width: 46rem;
   margin: 0 auto;
   padding: 1.25rem 1.25rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.compte {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  font-size: 0.95rem;
+}
+
+.lien {
+  font: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.petit {
+  padding: 0.45rem 1rem;
+  font-size: 0.95rem;
+}
+
+.entete-alerte {
+  max-width: 46rem;
+  margin: 0.75rem auto 0;
 }
 
 .marque {
@@ -338,4 +371,52 @@ a {
     margin: 0.3rem 0 0;
     padding-left: 1.1rem;
   }
+}
+
+// Compte
+.compte-page {
+  h2 {
+    font-size: 1.2rem;
+    margin-top: 2rem;
+  }
+}
+
+.confirmation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--alerte-fond);
+  border-radius: var(--rayon);
+
+  p {
+    flex-basis: 100%;
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.danger {
+  font: inherit;
+  font-weight: 650;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+  background: var(--alerte);
+  color: #fff;
+  border: 2px solid var(--alerte);
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+.succes {
+  padding: 0.8rem 1rem;
+  background: var(--accent-clair);
+  color: var(--accent);
+  border-radius: 10px;
+  font-weight: 600;
 }

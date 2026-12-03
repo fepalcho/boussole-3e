@@ -8,3 +8,6 @@ coverage/
 !.env.example
 .DS_Store
 .idea/
+
+# Journaux de l'émulateur Firebase
+*-debug.log

@@ -23,6 +23,12 @@ jobs:
     name: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # MongoDB jetable pour exécuter aussi les tests du dépôt Mongo (sinon ignorés).
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -58,6 +64,8 @@ jobs:
 
       - name: Tests unitaires de l'API (avec seuils de couverture)
         run: npm run test:cov --prefix backend
+        env:
+          MONGODB_URI: mongodb://localhost:27017
 
       - name: Tests d'intégration de l'API (supertest)
         run: npm run test:e2e --prefix backend
@@ -73,7 +81,17 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # La base MongoDB jetable (service) et l'émulateur Firebase Auth arriveront avec les comptes élèves.
+    # Base MongoDB jetable (conteneur détruit en fin de job) et émulateur Firebase Auth hors ligne :
+    # aucun vrai compte ni vraie donnée d'élève.
+    services:
+      mongo:
+        image: mongo:8
+        ports: ['27017:27017']
+    env:
+      MONGODB_URI: mongodb://localhost:27017
+      MONGODB_DB: boussole_test
+      FIREBASE_PROJECT_ID: demo-boussole
+      FIREBASE_AUTH_EMULATOR_HOST: 127.0.0.1:9099
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -102,10 +120,12 @@ jobs:
       - name: Vérification des types des étapes Cucumber
         run: npm run typecheck --prefix e2e
 
-      - name: Démarrage de l'API et du front
+      - name: Démarrage de l'émulateur Auth, de l'API et du front
         run: |
           npm run build --prefix backend
           mkdir -p e2e/logs
+          (e2e/node_modules/.bin/firebase emulators:start --only auth --project demo-boussole > e2e/logs/emulateur.log 2>&1 &)
+          e2e/node_modules/.bin/wait-on --timeout 120000 http://127.0.0.1:9099
           (cd backend && node dist/main.js > ../e2e/logs/api.log 2>&1 &)
           (cd frontend && npm start -- --port 4200 > ../e2e/logs/front.log 2>&1 &)
           e2e/node_modules/.bin/wait-on --timeout 180000 http://localhost:3000/api/health http://localhost:4200
@@ -146,6 +166,11 @@ jobs:
     name: sonar
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
     steps:
       - name: Jeton Sonar présent ?
         id: jeton
@@ -179,7 +204,7 @@ jobs:
           npm ci --ignore-scripts --prefix frontend
           npm ci --ignore-scripts --prefix backend
           npm run test:ci --prefix frontend
-          npm run test:cov --prefix backend
+          MONGODB_URI=mongodb://localhost:27017 npm run test:cov --prefix backend
           # Les chemins des rapports sont relatifs à chaque sous-dossier : on les préfixe
           # pour qu'ils soient relatifs à la racine du dépôt, comme les sources vues par Sonar.
           sed -i 's#^SF:#SF:frontend/#' frontend/coverage/frontend/lcov.info

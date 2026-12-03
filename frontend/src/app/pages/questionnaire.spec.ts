@@ -5,6 +5,8 @@ import { questionnaire, resultat } from '../../testing/questionnaire.fixture';
 import { OrientationService } from '../orientation/orientation.service';
 import type { Reponses } from '../orientation/orientation.types';
 import { QuestionnairePage, construireEtapes } from './questionnaire';
+import { fauxAuth } from '../../testing/auth.fake';
+import { AuthService } from '../auth/auth.service';
 
 describe('construireEtapes', () => {
   it('fait une étape par bloc et remplace « familles » par les 12 familles', () => {
@@ -28,7 +30,12 @@ describe('QuestionnairePage', () => {
   let reponseApi: Observable<typeof resultat>;
   const navigate = vi.fn();
 
-  async function monter(chargement: Observable<typeof questionnaire> = of(questionnaire)) {
+  let route: string | undefined;
+  async function monter(
+    chargement: Observable<typeof questionnaire> = of(questionnaire),
+    connecte = false,
+  ) {
+    route = undefined;
     envoye = undefined;
     reponseApi = of(resultat);
     navigate.mockReset();
@@ -41,11 +48,18 @@ describe('QuestionnairePage', () => {
             questionnaire: () => chargement,
             classer: (r: Reponses) => {
               envoye = r;
+              route = 'classer';
+              return reponseApi;
+            },
+            enregistrer: (r: Reponses) => {
+              envoye = r;
+              route = 'enregistrer';
               return reponseApi;
             },
           },
         },
         { provide: Router, useValue: { navigate } },
+        { provide: AuthService, useValue: fauxAuth(connecte) },
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(QuestionnairePage);
@@ -149,5 +163,20 @@ describe('QuestionnairePage', () => {
   it('affiche un message de chargement en attendant l’API', async () => {
     await monter(new Observable());
     expect(el.textContent).toContain('Chargement du questionnaire…');
+  });
+
+  it('enregistre le résultat quand l’élève est connecté', async () => {
+    await monter(of(questionnaire), true);
+    const page = fixture.componentInstance as unknown as {
+      index: { set(i: number): void };
+      reponses: { set(r: Record<string, string>): void };
+    };
+    page.reponses.set({ D1: 'court' });
+    page.index.set(3);
+    await rendu();
+    bouton('Voir mes métiers').click();
+    await rendu();
+    expect(route).toBe('enregistrer');
+    expect(navigate).toHaveBeenCalledWith(['/resultats']);
   });
 });

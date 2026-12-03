@@ -67,4 +67,21 @@ describe('ResultatsPage', () => {
       .flush('Aucun', { status: 404, statusText: 'Not Found' });
     expect((await rendu()).querySelector('h1')?.textContent).toBe('Pas encore de résultats');
   });
+
+  it('signale la sauvegarde en attente juste après le questionnaire', async () => {
+    const el = await afficher(true, true);
+    TestBed.inject(OrientationService).enAttente.set(true);
+    expect((await rendu()).textContent).toContain('Un e-mail a été envoyé à ton parent.');
+    expect(el.querySelector('h1')?.textContent).toBe('Tes 10 pistes de métiers');
+  });
+
+  it('indique à l’élève qui revient que l’accord de son parent est attendu', async () => {
+    await afficher(false, true);
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/moi/resultat')
+      .flush({ statut: 'en_attente' });
+    expect((await rendu()).querySelector('h1')?.textContent).toBe(
+      'En attente de l’accord de ton parent',
+    );
+  });
 });

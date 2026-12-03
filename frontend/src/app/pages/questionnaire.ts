@@ -2,7 +2,13 @@ import { Component, ElementRef, computed, inject, signal, viewChild } from '@ang
 import { Router } from '@angular/router';
 import { AuthService } from '../auth/auth.service';
 import { OrientationService } from '../orientation/orientation.service';
-import type { Questionnaire as Contenu, Reponses } from '../orientation/orientation.types';
+import type {
+  Questionnaire as Contenu,
+  Reponses,
+  TrancheAge,
+} from '../orientation/orientation.types';
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 type Bloc = 'activites' | 'matieres' | 'cadre' | 'etudes';
 
@@ -79,7 +85,7 @@ export function construireEtapes(c: Contenu): Etape[] {
 })
 export class QuestionnairePage {
   private readonly service = inject(OrientationService);
-  private readonly auth = inject(AuthService);
+  protected readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly titre = viewChild<ElementRef<HTMLElement>>('titre');
 
@@ -91,6 +97,9 @@ export class QuestionnairePage {
   protected readonly manquantes = signal<Set<string>>(new Set());
   protected readonly envoi = signal(false);
   protected readonly erreurChargement = signal(false);
+  /** Élève connecté : tranche d'âge et e-mail du parent, demandés à la dernière étape. */
+  protected readonly age = signal<TrancheAge | null>(null);
+  protected readonly emailParent = signal('');
 
   protected readonly etape = computed(() => this.etapes()[this.index()]);
   protected readonly derniere = computed(() => this.index() === this.etapes().length - 1);
@@ -111,6 +120,11 @@ export class QuestionnairePage {
     });
   }
 
+  protected choisirAge(age: TrancheAge): void {
+    this.age.set(age);
+    this.manquantes.update((m) => new Set([...m].filter((id) => id !== 'age')));
+  }
+
   protected basculer(famille: string, coche: boolean): void {
     this.exclus.update((e) => (coche ? [...e, famille] : e.filter((f) => f !== famille)));
   }
@@ -128,18 +142,32 @@ export class QuestionnairePage {
     const sansReponse = this.etape()
       .questions.filter((q) => !q.multiple && this.reponses()[q.id] === undefined)
       .map((q) => q.id);
+    if (this.derniere() && this.auth.connecte()) sansReponse.push(...this.sauvegardeIncomplete());
     this.manquantes.set(new Set(sansReponse));
     if (sansReponse.length > 0) {
       const n = sansReponse.length;
       this.alerte.set(`Il reste ${n} question${n > 1 ? 's' : ''} sans réponse.`);
       queueMicrotask(() =>
-        document.querySelector<HTMLInputElement>(`input[name="${sansReponse[0]}"]`)?.focus(),
+        document
+          .querySelector<HTMLInputElement>(
+            `input[name="${sansReponse[0]}"], input#${sansReponse[0]}`,
+          )
+          ?.focus(),
       );
       return;
     }
     this.alerte.set(null);
     if (this.derniere()) this.envoyer();
     else this.aller(this.index() + 1);
+  }
+
+  /** Champs de sauvegarde manquants ou invalides (identifiants des champs du formulaire). */
+  private sauvegardeIncomplete(): string[] {
+    if (this.age() === null) return ['age'];
+    if (this.age() === 'moins_de_15' && !EMAIL.test(this.emailParent().trim())) {
+      return ['email-parent'];
+    }
+    return [];
   }
 
   private aller(i: number): void {
@@ -162,9 +190,15 @@ export class QuestionnairePage {
       etudes: { ...(bloc('etudes') as Record<string, string>), exclus: this.exclus() },
     };
     this.envoi.set(true);
-    const envoi = this.auth.connecte()
-      ? this.service.enregistrer(reponses)
-      : this.service.classer(reponses);
+    const age = this.age();
+    const envoi =
+      this.auth.connecte() && age
+        ? this.service.enregistrer(
+            reponses,
+            age,
+            age === 'moins_de_15' ? this.emailParent().trim() : undefined,
+          )
+        : this.service.classer(reponses);
     envoi.subscribe({
       next: () => this.router.navigate(['/resultats']),
       error: () => {

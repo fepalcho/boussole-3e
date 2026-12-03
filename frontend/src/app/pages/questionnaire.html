@@ -42,6 +42,58 @@
       </fieldset>
     }
 
+    @if (derniere() && auth.connecte()) {
+      <section class="sauvegarde" aria-labelledby="titre-sauvegarde">
+        <h2 id="titre-sauvegarde">Sauvegarde de tes résultats</h2>
+        <p>
+          Tes pistes s’affichent tout de suite. Pour les sauvegarder sur ton compte avant 15 ans, la
+          loi demande l’accord d’un de tes parents : nous lui envoyons un e-mail.
+        </p>
+        <fieldset class="question" [class.manquante]="manquantes().has('age')">
+          <legend>As-tu 15 ans ou plus ?</legend>
+          <div class="options">
+            <label class="option">
+              <input
+                type="radio"
+                name="age"
+                value="15_ou_plus"
+                [checked]="age() === '15_ou_plus'"
+                (change)="choisirAge('15_ou_plus')"
+              />
+              <span>15 ans ou plus</span>
+            </label>
+            <label class="option">
+              <input
+                type="radio"
+                name="age"
+                value="moins_de_15"
+                [checked]="age() === 'moins_de_15'"
+                (change)="choisirAge('moins_de_15')"
+              />
+              <span>Moins de 15 ans</span>
+            </label>
+          </div>
+        </fieldset>
+        @if (age() === 'moins_de_15') {
+          <div class="champ" [class.manquante]="manquantes().has('email-parent')">
+            <label for="email-parent">E-mail de ton parent</label>
+            <p id="aide-email-parent" class="petit">
+              Utilisé seulement pour lui envoyer la demande d’accord, puis oublié.
+            </p>
+            <input
+              id="email-parent"
+              type="email"
+              autocomplete="off"
+              aria-describedby="aide-email-parent"
+              [attr.aria-invalid]="manquantes().has('email-parent') || null"
+              [value]="emailParent()"
+              (input)="emailParent.set($any($event.target).value)"
+            />
+          </div>
+        }
+      </section>
+    }
+
     @if (alerte()) {
       <p role="alert" class="alerte">{{ alerte() }}</p>
     }

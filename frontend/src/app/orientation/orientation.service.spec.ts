@@ -38,22 +38,48 @@ describe('OrientationService', () => {
 
   it('enregistre, recharge et supprime pour l’élève connecté', () => {
     const reponses = { activites: {}, matieres: {}, cadre: {}, etudes: { exclus: [] } } as Reponses;
-    service.enregistrer(reponses).subscribe();
+    service.enregistrer(reponses, '15_ou_plus').subscribe();
     const post = http.expectOne('/api/moi/resultat');
     expect(post.request.method).toBe('POST');
-    post.flush(resultat);
-    expect(service.resultat()).toEqual(resultat);
+    expect(post.request.body).toEqual({ reponses, age: '15_ou_plus', emailParent: undefined });
+    post.flush({ ...resultat, statut: 'enregistre' });
+    expect(service.resultat()?.recommandations).toEqual(resultat.recommandations);
+    expect(service.enAttente()).toBe(false);
 
     service.oublier();
     expect(service.resultat()).toBeNull();
     service.dernier().subscribe();
-    http.expectOne('/api/moi/resultat').flush(resultat);
-    expect(service.resultat()).toEqual(resultat);
+    http.expectOne('/api/moi/resultat').flush({ ...resultat, statut: 'enregistre' });
+    expect(service.resultat()?.recommandations).toEqual(resultat.recommandations);
 
     service.supprimerCompte().subscribe();
     const del = http.expectOne('/api/moi');
     expect(del.request.method).toBe('DELETE');
     del.flush(null);
     expect(service.resultat()).toBeNull();
+  });
+
+  it('sous 15 ans : résultat affiché mais en attente de l’accord du parent', () => {
+    const reponses = { activites: {}, matieres: {}, cadre: {}, etudes: { exclus: [] } } as Reponses;
+    service.enregistrer(reponses, 'moins_de_15', 'parent@exemple.fr').subscribe();
+    const post = http.expectOne('/api/moi/resultat');
+    expect(post.request.body.emailParent).toBe('parent@exemple.fr');
+    post.flush({ ...resultat, statut: 'en_attente' });
+    expect(service.resultat()).not.toBeNull();
+    expect(service.enAttente()).toBe(true);
+
+    service.oublier();
+    expect(service.enAttente()).toBe(false);
+    service.dernier().subscribe();
+    http.expectOne('/api/moi/resultat').flush({ statut: 'en_attente' });
+    expect(service.resultat()).toBeNull();
+    expect(service.enAttente()).toBe(true);
+  });
+
+  it('transmet l’accord du parent avec le jeton du lien', () => {
+    service.confirmerAccord('abc_-1').subscribe();
+    const req = http.expectOne('/api/accords/abc_-1');
+    expect(req.request.method).toBe('POST');
+    req.flush({ statut: 'confirme' });
   });
 });

@@ -48,9 +48,17 @@
         métiers de l’<a href="https://www.onisep.fr" rel="noopener">ONISEP</a> et parles-en avec ton
         professeur principal ou le ou la psy-EN de ton collège.
       </p>
+      @if (!auth.connecte()) {
+        <p>
+          Connecte-toi avec Google (bouton en haut de la page) avant de refaire le questionnaire
+          pour retrouver tes résultats plus tard.
+        </p>
+      }
       <a class="secondaire" routerLink="/questionnaire">Refaire le questionnaire</a>
     </aside>
   </section>
+} @else if (chargement()) {
+  <p class="chargement" role="status">Chargement de tes résultats…</p>
 } @else {
   <section class="resultats">
     <h1>Pas encore de résultats</h1>

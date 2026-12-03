@@ -23,6 +23,12 @@ jobs:
     name: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # MongoDB jetable pour exécuter aussi les tests du dépôt Mongo (sinon ignorés).
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -58,6 +64,8 @@ jobs:
 
       - name: Tests unitaires de l'API (avec seuils de couverture)
         run: npm run test:cov --prefix backend
+        env:
+          MONGODB_URI: mongodb://localhost:27017
 
       - name: Tests d'intégration de l'API (supertest)
         run: npm run test:e2e --prefix backend
@@ -158,6 +166,11 @@ jobs:
     name: sonar
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
     steps:
       - name: Jeton Sonar présent ?
         id: jeton
@@ -191,7 +204,7 @@ jobs:
           npm ci --ignore-scripts --prefix frontend
           npm ci --ignore-scripts --prefix backend
           npm run test:ci --prefix frontend
-          npm run test:cov --prefix backend
+          MONGODB_URI=mongodb://localhost:27017 npm run test:cov --prefix backend
           # Les chemins des rapports sont relatifs à chaque sous-dossier : on les préfixe
           # pour qu'ils soient relatifs à la racine du dépôt, comme les sources vues par Sonar.
           sed -i 's#^SF:#SF:frontend/#' frontend/coverage/frontend/lcov.info

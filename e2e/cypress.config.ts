@@ -34,6 +34,15 @@ export default defineConfig({
           if (!r.ok) throw new Error(`Émulateur Auth : HTTP ${r.status}`);
           return null;
         },
+        /** Nombre de résultats enregistrés dans la base de test. */
+        async compterResultats() {
+          const client = await MongoClient.connect(MONGODB_URI);
+          try {
+            return await client.db(MONGODB_DB).collection('resultats').countDocuments();
+          } finally {
+            await client.close();
+          }
+        },
         /** Jeton d'identité d'un élève connecté « avec Google » dans l'émulateur. */
         async jetonGoogle(eleve: { sub: string; email: string; nom: string }) {
           const idToken = JSON.stringify({

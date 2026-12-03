@@ -4,7 +4,23 @@
     <span class="aiguille" aria-hidden="true"></span>
     Boussole 3e
   </a>
+  @if (auth.pret()) {
+    <nav class="compte" aria-label="Mon espace">
+      @if (auth.connecte()) {
+        <a routerLink="/resultats">Mes derniers résultats</a>
+        <a routerLink="/compte">Mon compte</a>
+        <button type="button" class="lien" (click)="deconnexion()">Se déconnecter</button>
+      } @else {
+        <button type="button" class="secondaire petit" (click)="connexion()">
+          Se connecter avec Google
+        </button>
+      }
+    </nav>
+  }
 </header>
+@if (erreur()) {
+  <p role="alert" class="alerte entete-alerte">{{ erreur() }}</p>
+}
 <main id="contenu">
   <router-outlet />
 </main>

@@ -1,5 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../auth/auth.service';
 import { OrientationService } from '../orientation/orientation.service';
 import type { Jauge } from '../orientation/orientation.types';
 
@@ -24,7 +25,26 @@ const NOM_TYPE: Record<string, string> = {
   templateUrl: './resultats.html',
 })
 export class ResultatsPage {
-  protected readonly resultat = inject(OrientationService).resultat;
+  private readonly service = inject(OrientationService);
+  protected readonly auth = inject(AuthService);
+  protected readonly resultat = this.service.resultat;
+  protected readonly chargement = signal(false);
+  /** Une seule tentative par affichage : un 404 ne doit pas relancer l'appel en boucle. */
+  private tentee = false;
+
+  constructor() {
+    // Élève connecté qui revient plus tard : on recharge son dernier résultat enregistré.
+    effect(() => {
+      if (this.tentee || !this.auth.pret() || !this.auth.connecte() || this.resultat()) return;
+      this.tentee = true;
+      this.chargement.set(true);
+      this.service.dernier().subscribe({
+        next: () => this.chargement.set(false),
+        error: () => this.chargement.set(false),
+      });
+    });
+  }
+
   protected readonly jauge = (j: Jauge) => LIBELLE_JAUGE[j];
   protected readonly profil = (code: string[]) => code.map((t) => NOM_TYPE[t]).join(' · ');
 }

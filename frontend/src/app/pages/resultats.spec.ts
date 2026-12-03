@@ -1,20 +1,35 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { resultat } from '../../testing/questionnaire.fixture';
 import { OrientationService } from '../orientation/orientation.service';
 import { ResultatsPage } from './resultats';
 import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { fauxAuth } from '../../testing/auth.fake';
+import { AuthService } from '../auth/auth.service';
 
-async function afficher(avecResultat: boolean) {
+async function afficher(avecResultat: boolean, connecte = false) {
   await TestBed.configureTestingModule({
     imports: [ResultatsPage],
-    providers: [provideRouter([]), provideHttpClient()],
+    providers: [
+      provideRouter([]),
+      provideHttpClient(),
+      provideHttpClientTesting(),
+      { provide: AuthService, useValue: fauxAuth(connecte) },
+    ],
   }).compileComponents();
   if (avecResultat) TestBed.inject(OrientationService).resultat.set(resultat);
-  const fixture = TestBed.createComponent(ResultatsPage);
+  fixture = TestBed.createComponent(ResultatsPage);
   await fixture.whenStable();
   return fixture.nativeElement as HTMLElement;
 }
+
+let fixture: ComponentFixture<ResultatsPage>;
+const rendu = async () => {
+  fixture.detectChanges();
+  await fixture.whenStable();
+  return fixture.nativeElement as HTMLElement;
+};
 
 describe('ResultatsPage', () => {
   it('affiche les métiers avec leur explication', async () => {
@@ -31,5 +46,25 @@ describe('ResultatsPage', () => {
   it('renvoie vers le questionnaire quand il n’y a pas encore de résultat', async () => {
     const el = await afficher(false);
     expect(el.querySelector('h1')?.textContent).toBe('Pas encore de résultats');
+  });
+
+  it('propose de se connecter pour retrouver ses résultats', async () => {
+    const el = await afficher(true);
+    expect(el.textContent).toContain('pour retrouver tes résultats plus tard');
+  });
+
+  it('recharge le dernier résultat de l’élève connecté', async () => {
+    const el = await afficher(false, true);
+    expect(el.textContent).toContain('Chargement de tes résultats…');
+    TestBed.inject(HttpTestingController).expectOne('/api/moi/resultat').flush(resultat);
+    expect((await rendu()).querySelector('h1')?.textContent).toBe('Tes 10 pistes de métiers');
+  });
+
+  it('affiche « pas encore de résultats » si l’élève connecté n’en a aucun', async () => {
+    await afficher(false, true);
+    TestBed.inject(HttpTestingController)
+      .expectOne('/api/moi/resultat')
+      .flush('Aucun', { status: 404, statusText: 'Not Found' });
+    expect((await rendu()).querySelector('h1')?.textContent).toBe('Pas encore de résultats');
   });
 });

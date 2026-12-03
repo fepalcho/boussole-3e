@@ -95,8 +95,7 @@ Then("l'accès lui est refusé", () => {
 });
 
 When('je supprime mon compte', () => {
-  // Jeton gardé avant la suppression, pour vérifier ensuite côté API.
-  jeton(ELEVES.Léa).as('jetonLea');
+  cy.task<number>('compterResultats').should('eq', 1);
   cy.findByRole('link', { name: 'Mon compte' }).click();
   cy.findByRole('button', { name: 'Supprimer mon compte et mes réponses' }).click();
   cy.findByRole('button', { name: 'Oui, tout supprimer' }).click();
@@ -104,13 +103,7 @@ When('je supprime mon compte', () => {
 
 Then('mes réponses et mes résultats sont effacés', () => {
   cy.findByRole('status').should('contain.text', 'Ton compte et tes réponses ont été supprimés.');
-  cy.get<string>('@jetonLea').then((t) => {
-    cy.request({
-      url: '/api/moi/resultat',
-      headers: { Authorization: `Bearer ${t}` },
-      failOnStatusCode: false,
-    })
-      .its('status')
-      .should('eq', 404);
-  });
+  // Vérifié dans la base elle-même : le compte Firebase n'existe plus, son jeton est refusé.
+  cy.task<number>('compterResultats').should('eq', 0);
+  cy.findByRole('button', { name: 'Se connecter avec Google' }).should('be.visible');
 });

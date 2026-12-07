@@ -19,8 +19,8 @@
     "cypress": "^15.21.2",
     "cypress-axe": "^1.7.0",
     "esbuild": "^0.28.2",
-    "firebase-tools": "^15.38.0",
-    "mongodb": "^7.9.1",
+    "firebase-tools": "^15.38.1",
+    "mongodb": "^7.10.0",
     "typescript": "^7.0.2",
     "wait-on": "^9.5.1"
   }
